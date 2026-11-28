@@ -47,8 +47,45 @@ if __name__ == '__main__':
                         choices=[ 'core', 'khr', 'ratified', 'all' ],
                         default='core',
                         help='Type of spec to generate')
+
+    # List of versions to build with from the requested -version
+    # This is constructed from the XML version dependencies
+    versionDict = {
+        '1.0' : [ 'VK_VERSION_1_0' ],
+        '1.1' : [ 'VK_VERSION_1_1' ],
+        '1.2' : [ 'VK_VERSION_1_2' ],
+        '1.3' : [ 'VK_VERSION_1_3' ],
+        '1.4' : [ 'VK_VERSION_1_4' ],
+        'sc1.0' : [ 'VKSC_VERSION_1_0' ],
+        'vkb1.4' : [ 'VK_BASE_VERSION_1_4' ],
+        'vkc1.4' : [ 'VK_COMPUTE_VERSION_1_4' ],
+        'vkg1.4' : [ 'VK_GRAPHICS_VERSION_1_4' ],
+        # bring some order
+        # -- base only
+        'b1.0' : [ 'VK_BASE_VERSION_1_0' ],
+        'b1.1' : [ 'VK_BASE_VERSION_1_1' ],
+        'b1.2' : [ 'VK_BASE_VERSION_1_2' ],
+        'b1.3' : [ 'VK_BASE_VERSION_1_3' ],
+        'b1.4' : [ 'VK_BASE_VERSION_1_4' ],
+        'c1.0' : [ 'VK_COMPUTE_VERSION_1_0' ],
+        'c1.1' : [ 'VK_COMPUTE_VERSION_1_1' ],
+        'c1.2' : [ 'VK_COMPUTE_VERSION_1_2' ],
+        'c1.3' : [ 'VK_COMPUTE_VERSION_1_3' ],
+        'c1.4' : [ 'VK_COMPUTE_VERSION_1_4' ],
+        'g1.0' : [ 'VK_GRAPHICS_VERSION_1_0' ],
+        'g1.1' : [ 'VK_GRAPHICS_VERSION_1_1' ],
+        'g1.2' : [ 'VK_GRAPHICS_VERSION_1_2' ],
+        'g1.3' : [ 'VK_GRAPHICS_VERSION_1_3' ],
+        'g1.4' : [ 'VK_GRAPHICS_VERSION_1_4' ],
+        'v1.0' : [ 'VK_VERSION_1_0' ],
+        'v1.1' : [ 'VK_VERSION_1_1' ],
+        'v1.2' : [ 'VK_VERSION_1_2' ],
+        'v1.3' : [ 'VK_VERSION_1_3' ],
+        'v1.4' : [ 'VK_VERSION_1_4' ],
+    }
+
     parser.add_argument('-version', action='store',
-                        choices=[ '1.0', '1.1', '1.2', '1.3', '1.4', 'sc1.0', 'vkb1.4', 'vkc1.4', 'vkg1.4'],
+                        choices=versionDict.keys(),
                         default='1.4',
                         help='Type of spec to generate')
     parser.add_argument('-registry', action='store',
@@ -77,19 +114,6 @@ if __name__ == '__main__':
     from extdependency import ApiDependencies
     deps = ApiDependencies(results.registry, results.apiname)
 
-    # List of versions to build with from the requested -version
-    # This is constructed from the XML version dependencies
-    versionDict = {
-        '1.0' : [ 'VK_VERSION_1_0' ],
-        '1.1' : [ 'VK_VERSION_1_1' ],
-        '1.2' : [ 'VK_VERSION_1_2' ],
-        '1.3' : [ 'VK_VERSION_1_3' ],
-        '1.4' : [ 'VK_VERSION_1_4' ],
-        'sc1.0' : [ 'VKSC_VERSION_1_0' ],
-        'vkb1.4' : [ 'VK_BASE_VERSION_1_4' ],
-        'vkc1.4' : [ 'VK_COMPUTE_VERSION_1_4' ],
-        'vkg1.4' : [ 'VK_GRAPHICS_VERSION_1_4' ],
-    }
     depversions = set()
     reqVer = versionDict[results.version][0]
     if reqVer in deps.allVersions():
