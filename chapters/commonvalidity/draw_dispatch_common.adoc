@@ -720,12 +720,12 @@ endif::VK_EXT_shader_object[]
     If any stage of the slink:VkPipeline object bound to the pipeline bind
     point used by this command accesses a uniform buffer or uniform texel
     buffer through a descriptor in the bound resource heap,
-ifdef::VK_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
     that stage was created without enabling either
     ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS or
     ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS_2 for
     pname:uniformBuffers,
-endif::VK_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
 ifdef::VK_EXT_robustness2[]
     the <<features-robustBufferAccess2,pname:robustBufferAccess2>> feature
     is not enabled,
@@ -738,12 +738,12 @@ endif::VK_EXT_robustness2[]
     If any stage of the slink:VkPipeline object bound to the pipeline bind
     point used by this command accesses a storage buffer or storage texel
     buffer through a descriptor in the bound resource heap,
-ifdef::VK_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
     that stage was created without enabling either
     ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS or
     ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS_2 for
     pname:storageBuffers,
-endif::VK_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
 ifdef::VK_EXT_robustness2[]
     the <<features-robustBufferAccess2,pname:robustBufferAccess2>> feature
     is not enabled,
