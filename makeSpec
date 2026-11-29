@@ -167,6 +167,20 @@ if __name__ == '__main__':
     if title != '':
         title = '(' + title + ')'
 
+    versionNames = {
+        'b': 'Base',
+        'c': 'Compute',
+        'g': 'Graphics',
+        'v': 'Full',
+    }
+
+    versionPrefix = results.version.rstrip('0123456789.')
+    versionNum = results.version[len(versionPrefix):]
+    versionName = versionNames.get(versionPrefix)
+    if versionName:
+        versionTitle = f'[{versionName} {versionNum}]'
+        title = f'{versionTitle} {title}'.strip()
+
     # Finally, actually invoke make as needed for the targets
     args = [ 'make', 'GENERATED=' + results.genpath ]
 

@@ -20396,7 +20396,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <command name="vkCmdEndRenderPass" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_VERSION_1_0" number="1.0" depends="VK_GRAPHICS_VERSION_1_0" comment="Vulkan core API interface definitions">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_VERSION_1_0" number="1.0" depends="VK_GRAPHICS_VERSION_1_0+VK_COMPUTE_VERSION_1_0" comment="Vulkan core API interface definitions">
         <require comment="Feature requirements">
             <feature name="robustBufferAccess" struct="VkPhysicalDeviceFeatures" />
         </require>
