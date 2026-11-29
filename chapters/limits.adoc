@@ -268,10 +268,10 @@ indicating support for a potentially greater number of attachments.
 Alternatively,
 endif::VK_KHR_maintenance12[]
 this can be worked around by
-ifdef::VK_GRAPHICS_VERSION_1_3,VK_KHR_dynamic_rendering[]
+ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
 either making careful use of index remapping with
 slink:VkRenderingInputAttachmentIndexInfo for dynamic rendering, or
-endif::VK_GRAPHICS_VERSION_1_3,VK_KHR_dynamic_rendering[]
+endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
 splitting a subpass with too many input attachments into multiple subpasses.
 ====
   * [[limits-maxPerStageResources]] pname:maxPerStageResources is the
