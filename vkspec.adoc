@@ -284,7 +284,7 @@ include::{chapters}/debugging.adoc[]
 
 // Appendices
 :numbered!:
-
+ifdef::TEMP_ENABLE_APPENDICES[]
 ifdef::VK_COMPUTE_VERSION_1_0[]
 include::{appendices}/spirvenv.adoc[]
 endif::VK_COMPUTE_VERSION_1_0[]
@@ -326,7 +326,7 @@ endif::VKSC_VERSION_1_0[]
 include::{appendices}/glossary.adoc[]
 
 include::{appendices}/credits.adoc[]
-
+endif::TEMP_ENABLE_APPENDICES[]
 // end::antora-vulkan-nav[]
 
 endif::[]
