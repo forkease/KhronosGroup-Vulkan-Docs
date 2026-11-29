@@ -4666,7 +4666,10 @@ endif::VK_EXT_robustness2,VK_KHR_robustness2[]
 A descriptor that was disturbed by <<descriptors-compatibility, Pipeline
 Layout Compatibility>>, or was never bound by fname:vkCmdBindDescriptorSets
 is not considered valid.
-For any given descriptor, elink:VkDescriptorBindingFlagBits and
+For any given descriptor,
+ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+elink:VkDescriptorBindingFlagBits and
+endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
 elink:VkDescriptorSetLayoutCreateFlagBits determine if validity is defined
 in terms of the descriptor being statically accessed, or dynamically
 accessed.
