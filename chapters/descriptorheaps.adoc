@@ -764,9 +764,9 @@ ifdef::VK_VERSION_1_4,VK_KHR_maintenance6[]
 flink:vkCmdBindDescriptorSets2,
 ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
 flink:vkCmdPushDescriptorSet2,
-ifdef::VK_VERSION_1_1,VK_KHR_descriptor_update_template[]
+ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
 flink:vkCmdPushDescriptorSetWithTemplate2,
-endif::VK_VERSION_1_1,VK_KHR_descriptor_update_template[]
+endif::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
 endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
 ifdef::VK_EXT_descriptor_buffer[]
 flink:vkCmdSetDescriptorBufferOffsets2EXT,
@@ -777,9 +777,9 @@ endif::VK_VERSION_1_4,VK_KHR_maintenance6[]
 flink:vkCmdBindDescriptorSets,
 ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
 flink:vkCmdPushDescriptorSet,
-ifdef::VK_VERSION_1_1,VK_KHR_descriptor_update_template[]
+ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
 flink:vkCmdPushDescriptorSetWithTemplate,
-endif::VK_VERSION_1_1,VK_KHR_descriptor_update_template[]
+endif::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
 endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
 ifdef::VK_EXT_descriptor_buffer[]
 flink:vkCmdBindDescriptorBuffersEXT,
