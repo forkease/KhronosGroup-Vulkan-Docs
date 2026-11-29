@@ -43,14 +43,14 @@ endif::VK_KHR_shared_presentable_image[]
     ename:VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL or
     ename:VK_IMAGE_LAYOUT_GENERAL
 ifdef::VK_KHR_maintenance10[]
-ifdef::VK_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
+ifdef::VK_GRAPHICS_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
   * [[VUID-{refpage}-maintenance10-11799]]
     If the <<features-maintenance10,pname:maintenance10>> feature is
     enabled, the <<resources-image-format-features,format features>> of
     pname:dstImage must: contain
     ename:VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT or
     ename:VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT
-endif::VK_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
+endif::VK_GRAPHICS_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
 endif::VK_KHR_maintenance10[]
   * [[VUID-{refpage}-dstImage-02003]]
     The <<resources-image-format-features,format features>> of
