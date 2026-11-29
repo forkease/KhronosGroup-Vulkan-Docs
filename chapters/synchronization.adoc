@@ -7091,26 +7091,26 @@ include::{chapters}/commonvalidity/barrier_queue_family_common.adoc[]
     a sharing mode of ename:VK_SHARING_MODE_EXCLUSIVE, and
     pname:srcQueueFamilyIndex and pname:dstQueueFamilyIndex are not equal,
     pname:srcQueueFamilyIndex must: be
-ifdef::VK_VERSION_1_1,VK_KHR_external_memory[]
+ifdef::VK_BASE_VERSION_1_1,VK_KHR_external_memory[]
     ename:VK_QUEUE_FAMILY_EXTERNAL,
 ifdef::VK_EXT_queue_family_foreign[]
     ename:VK_QUEUE_FAMILY_FOREIGN_EXT,
 endif::VK_EXT_queue_family_foreign[]
     or
-endif::VK_VERSION_1_1,VK_KHR_external_memory[]
+endif::VK_BASE_VERSION_1_1,VK_KHR_external_memory[]
     a valid queue family
   * [[VUID-VkMemoryRangeBarrierKHR-address-13088]]
     If the buffer from which pname:addressRange was queried was created with
     a sharing mode of ename:VK_SHARING_MODE_EXCLUSIVE, and
     pname:srcQueueFamilyIndex and pname:dstQueueFamilyIndex are not equal,
     pname:dstQueueFamilyIndex must: be
-ifdef::VK_VERSION_1_1,VK_KHR_external_memory[]
+ifdef::VK_BASE_VERSION_1_1,VK_KHR_external_memory[]
     ename:VK_QUEUE_FAMILY_EXTERNAL,
 ifdef::VK_EXT_queue_family_foreign[]
     ename:VK_QUEUE_FAMILY_FOREIGN_EXT,
 endif::VK_EXT_queue_family_foreign[]
     or
-endif::VK_VERSION_1_1,VK_KHR_external_memory[]
+endif::VK_BASE_VERSION_1_1,VK_KHR_external_memory[]
     a valid queue family
   * [[VUID-VkMemoryRangeBarrierKHR-srcStageMask-13089]]
     If either pname:srcStageMask or pname:dstStageMask includes
