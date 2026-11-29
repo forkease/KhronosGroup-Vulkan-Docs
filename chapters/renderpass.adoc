@@ -1410,7 +1410,7 @@ ifdef::VK_KHR_maintenance10[]
     ename:VK_RENDERING_ATTACHMENT_RESOLVE_SKIP_TRANSFER_FUNCTION_BIT_KHR or
     ename:VK_RENDERING_ATTACHMENT_RESOLVE_ENABLE_TRANSFER_FUNCTION_BIT_KHR,
     pname:resolveMode must: be equal to ename:VK_RESOLVE_MODE_AVERAGE_BIT
-ifdef::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
   * [[VUID-VkRenderingAttachmentInfo-pNext-11754]]
     If the pname:pNext chain includes a
     slink:VkRenderingAttachmentFlagsInfoKHR structure, and pname:flags
@@ -1418,7 +1418,7 @@ ifdef::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
     ename:VK_RENDERING_ATTACHMENT_INPUT_ATTACHMENT_FEEDBACK_BIT_KHR,
     pname:imageView must: have an image that was created with the
     ename:VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT usage flag set
-endif::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
 endif::VK_KHR_maintenance10[]
   * [[VUID-VkRenderingAttachmentInfo-imageView-12470]]
     If pname:imageView is not dlink:VK_NULL_HANDLE, it must: have been
@@ -1460,11 +1460,11 @@ include::{generated}/api/structs/VkRenderingAttachmentFlagsInfoKHR.adoc[]
   * [[VUID-VkRenderingAttachmentFlagsInfoKHR-flags-11755]]
     pname:flags must: not include
     ename:VK_RENDERING_ATTACHMENT_INPUT_ATTACHMENT_FEEDBACK_BIT_KHR
-ifdef::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
     if the
     <<features-dynamicRenderingLocalRead,pname:dynamicRenderingLocalRead>>
     feature is not enabled
-endif::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
   * [[VUID-VkRenderingAttachmentFlagsInfoKHR-flags-11756]]
     If pname:flags includes
     ename:VK_RENDERING_ATTACHMENT_RESOLVE_SKIP_TRANSFER_FUNCTION_BIT_KHR,
@@ -2003,13 +2003,13 @@ the current render pass instance.
 ifdef::VK_EXT_fragment_density_map[]
 Following this call, the fragment area may: be reduced to [eq]#(1,1)# if a
 fragment density map is attached.
-ifdef::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
 If this occurs, reads of input attachments mapped to a color, depth, or
 stencil attachment return the value for the original larger fragment
 containing the smaller fragment.
 Reads of input attachments not mapped to a color, depth, or stencil
 attachment use the new fragment area.
-endif::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
 endif::VK_EXT_fragment_density_map[]
 
 [NOTE]

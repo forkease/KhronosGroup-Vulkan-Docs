@@ -1011,8 +1011,8 @@ ifdef::VK_KHR_dynamic_rendering+VK_KHR_fragment_shading_rate[]
     been created with
     ename:VK_PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
 endif::VK_KHR_dynamic_rendering+VK_KHR_fragment_shading_rate[]
-ifdef::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
-ifdef::VK_VERSION_1_3,VK_KHR_dynamic_rendering[]
+ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+ifdef::VK_GRAPHICS_VERSION_1_3,VK_KHR_dynamic_rendering[]
 ifdef::VK_KHR_maintenance10[]
   * [[VUID-{refpage}-dynamicRenderingLocalRead-11797]]
     If the current render pass instance was begun with
@@ -1027,8 +1027,8 @@ ifdef::VK_KHR_maintenance10[]
     must: include
     ename:VK_RENDERING_ATTACHMENT_INPUT_ATTACHMENT_FEEDBACK_BIT_KHR
 endif::VK_KHR_maintenance10[]
-endif::VK_VERSION_1_3,VK_KHR_dynamic_rendering[]
-endif::VK_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
+endif::VK_GRAPHICS_VERSION_1_3,VK_KHR_dynamic_rendering[]
+endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]
 ifdef::VK_EXT_fragment_density_map[]
   * [[VUID-{refpage}-imageView-06184]]
     If the current render pass instance was begun with
