@@ -4084,7 +4084,7 @@ multiple of the shader's effective subgroup size.
 ====
 endif::VK_NV_cooperative_matrix2[]
 
-ifdef::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
 [NOTE]
 ====
 The intended usage of pname:subgroupSize is:
@@ -4111,7 +4111,7 @@ endif::VK_EXT_shader_object[]
     effective subgroup size is
     slink:VkPhysicalDeviceSubgroupProperties::pname:subgroupSize, and the
     application should query with that value.
-endif::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
 ====
 
 .Valid Usage
@@ -4131,7 +4131,7 @@ endif::VK_NV_cooperative_matrix2[]
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-subgroupSize-13374]]
     If pname:subgroupSize does not equal `0`, pname:subgroupSize must: be a
     power of two
-ifdef::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-scope-13375]]
     If pname:scope is ename:VK_SCOPE_SUBGROUP_KHR, pname:subgroupSize does
     not equal `0`, and the
@@ -4143,13 +4143,13 @@ ifdef::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
     <<features-subgroupSizeControl,pname:subgroupSizeControl>> feature is
     supported, pname:subgroupSize must: be less than or equal to
     <<limits-maxSubgroupSize, pname:maxSubgroupSize>>
-endif::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-scope-13377]]
     If pname:scope is ename:VK_SCOPE_SUBGROUP_KHR,
-ifdef::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
     the <<features-subgroupSizeControl,pname:subgroupSizeControl>> feature
     is not supported,
-endif::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
     and pname:subgroupSize does not equal `0`, pname:subgroupSize must: be
     equal to slink:VkPhysicalDeviceSubgroupProperties::pname:subgroupSize
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-invocations-13378]]
@@ -4725,7 +4725,7 @@ conditions are satisfied:
     ename:VK_SCOPE_WORKGROUP_KHR,
     slink:VkPhysicalDeviceCooperativeMatrixInfo2EXT::pname:invocations
     matches the number of invocations in the local workgroup.
-ifdef::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * If the shader was created with
     ename:VK_PIPELINE_SHADER_STAGE_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT
 ifdef::VK_EXT_shader_object[]
@@ -4744,11 +4744,11 @@ ifdef::VK_EXT_shader_object[]
 endif::VK_EXT_shader_object[]
     set, slink:VkPhysicalDeviceCooperativeMatrixInfo2EXT::pname:subgroupSize
     equals the shader's effective subgroup size.
-endif::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
-ifndef::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifndef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * slink:VkPhysicalDeviceCooperativeMatrixInfo2EXT::pname:subgroupSize
     equals the shader's effective subgroup size.
-endif::VK_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
 
 [[shaders-cooperative-matrix-properties2-type-matching]]
 ===== VkCooperativeMatrixProperties2EXT Type Matching
