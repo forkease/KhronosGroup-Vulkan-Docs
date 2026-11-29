@@ -3025,7 +3025,7 @@ ifdef::VK_KHR_maintenance10[]
     If pname:srcImage has an integer color format, and
     slink:VkResolveImageModeInfoKHR is included in the pname:pNext chain,
     its pname:resolveMode must: be ename:VK_RESOLVE_MODE_SAMPLE_ZERO_BIT
-ifdef::VK_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
+ifdef::VK_GRAPHICS_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
   * [[VUID-VkResolveImageInfo2-srcImage-10986]]
     If pname:srcImage has a depth-stencil format,
     slink:VkResolveImageModeInfoKHR must: be included in the pname:pNext
@@ -3065,7 +3065,7 @@ ifdef::VK_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
     slink:VkPhysicalDeviceDepthStencilResolveProperties::pname:independentResolveNone
     is ename:VK_FALSE, every element of pname:pRegions must: contain both
     depth and stencil aspects
-endif::VK_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
+endif::VK_GRAPHICS_VERSION_1_2,VK_KHR_depth_stencil_resolve[]
 endif::VK_KHR_maintenance10[]
 ****
 
