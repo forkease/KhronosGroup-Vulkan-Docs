@@ -1713,9 +1713,9 @@ If pname:queryResultFlags does not include ename:VK_QUERY_RESULT_WAIT_BIT,
 ifdef::VK_EXT_transform_feedback[]
 flink:vkCmdEndQueryIndexedEXT,
 endif::VK_EXT_transform_feedback[]
-ifdef::VK_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_BASE_VERSION_1_3,VK_KHR_synchronization2[]
 flink:vkCmdWriteTimestamp2,
-endif::VK_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_BASE_VERSION_1_3,VK_KHR_synchronization2[]
 flink:vkCmdEndQuery, and flink:vkCmdWriteTimestamp are excluded from this
 scope.
 
