@@ -10632,6 +10632,7 @@ endif::VKSC_VERSION_1_0[]
 
 All other features defined in the Specification are optional:.
 
+ifdef::VK_BASE_VERSION_1_2,VK_KHR_driver_properties[]
 [NOTE]
 ====
 Applications running on Vulkan implementations advertising a
@@ -10641,3 +10642,4 @@ slink:VkPhysicalDeviceDriverProperties::pname:conformanceVersion less than
 feature may not be supported despite `apiext:VK_EXT_rgba10x6_formats` being
 advertised.
 ====
+endif::VK_BASE_VERSION_1_2,VK_KHR_driver_properties[]

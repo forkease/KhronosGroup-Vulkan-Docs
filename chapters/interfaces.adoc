@@ -223,6 +223,7 @@ each will consume [eq]#l {times} n# code:Location slots.
 Each element of the array will consume code:Component slots in each
 code:Location slot identically to a declaration using the element type.
 
+ifdef::VK_BASE_VERSION_1_2,VK_KHR_driver_properties,VKSC_VERSION_1_0[]
 [NOTE]
 ====
 Applications running on
@@ -235,6 +236,7 @@ ifdef::VKSC_VERSION_1_0[less than or equal to 1.0.2.1]
 should be aware that arrays may consume all four code:Component slots in
 each code:Location slot.
 ====
+endif::VK_BASE_VERSION_1_2,VK_KHR_driver_properties,VKSC_VERSION_1_0[]
 
 Matrices of size [eq]#n {times} m# are assigned locations identically to
 arrays of size [eq]#n# of vectors of length [eq]#m# with an identical

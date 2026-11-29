@@ -10230,13 +10230,16 @@ dynamic color blend constants do not need to be specified in the command
 buffer, even if this state is specified as dynamic in the pipeline object.
 ====
 
+ifdef::VK_BASE_VERSION_1_2,VK_KHR_driver_properties[]
 [NOTE]
 ====
 Applications running on Vulkan implementations advertising a
-slink:VkPhysicalDeviceDriverProperties::pname:conformanceVersion less than
+slink:VkPhysicalDeviceDriverProperties::pname:conformanceVersion
+less than
 1.3.8.0 should be aware that rebinding the bound pipeline object may not
 reapply static state.
 ====
+endif::VK_BASE_VERSION_1_2,VK_KHR_driver_properties[]
 
 [[dynamic-state-table]]
 
