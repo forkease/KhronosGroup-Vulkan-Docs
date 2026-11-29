@@ -2258,12 +2258,12 @@ include::{generated}/api/structs/VkPhysicalDeviceMaintenance10PropertiesKHR.adoc
     pname:resolveSrgbFormatSupportsTransferFunctionControl indicates whether
     the implementation supports overriding the default behavior in
     pname:resolveSrgbFormatAppliesTransferFunction in
-ifdef::VK_VERSION_1_3,VK_KHR_copy_commands2[]
+ifdef::VK_GRAPHICS_VERSION_1_3,VK_KHR_copy_commands2[]
     render passes and flink:vkCmdResolveImage2.
-endif::VK_VERSION_1_3,VK_KHR_copy_commands2[]
-ifndef::VK_VERSION_1_3,VK_KHR_copy_commands2[]
+endif::VK_GRAPHICS_VERSION_1_3,VK_KHR_copy_commands2[]
+ifndef::VK_GRAPHICS_VERSION_1_3,VK_KHR_copy_commands2[]
     render passes.
-endif::VK_VERSION_1_3,VK_KHR_copy_commands2[]
+endif::VK_GRAPHICS_VERSION_1_3,VK_KHR_copy_commands2[]
 
 Implementations supporting <<features-maintenance10,pname:maintenance10>>
 should: set pname:resolveSrgbFormatAppliesTransferFunction to ename:VK_TRUE.
