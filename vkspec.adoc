@@ -16,7 +16,7 @@ endif::VKSC_VERSION_1_0[]
 ifndef::VKSC_VERSION_1_0[]
 ifndef::VK_VERSION_1_0[]
 :DocTitle: Vulkan^®^ {SC} {revnumber} - A Specification {apititle}
-:SC: Base
+:SC:
 :VulkanLogo: vulkan2-unscaled.svg
 :LogoDir: vulkan
 endif::VK_VERSION_1_0[]
