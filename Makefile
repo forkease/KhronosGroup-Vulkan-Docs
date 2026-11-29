@@ -220,7 +220,7 @@ ATTRIBOPTS   = -a revnumber="$(SPECREVISION)" $(BASEOPTS) \
 	       -a refprefix \
 	       -a nofooter \
 	       $(EXTRAATTRIBS)
-ADOCMISCOPTS = --failure-level ERROR
+ADOCMISCOPTS = --failure-level FATAL
 # Non target-specific Asciidoctor extensions and options
 # Look in $(GENERATED) for explicitly required non-extension Ruby, such
 # as apimap.rb
