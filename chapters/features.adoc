@@ -314,10 +314,15 @@ This structure describes the following features:
     bounds tests are supported.
     If this feature is not enabled, the pname:depthBoundsTestEnable member
     of the slink:VkPipelineDepthStencilStateCreateInfo structure must: be
+ifdef::VK_GRAPHICS_VERSION_1_3,VK_EXT_extended_dynamic_state[]
     ename:VK_FALSE unless the
     ename:VK_DYNAMIC_STATE_DEPTH_BOUNDS_TEST_ENABLE dynamic state is
     enabled, in which case the pname:depthBoundsTestEnable parameter to
     flink:vkCmdSetDepthBoundsTestEnable must: be ename:VK_FALSE.
+endif::VK_GRAPHICS_VERSION_1_3,VK_EXT_extended_dynamic_state[]
+ifndef::VK_GRAPHICS_VERSION_1_3,VK_EXT_extended_dynamic_state[]
+    ename:VK_FALSE.
+endif::VK_GRAPHICS_VERSION_1_3,VK_EXT_extended_dynamic_state[]
     When pname:depthBoundsTestEnable is ename:VK_FALSE, the
     pname:minDepthBounds and pname:maxDepthBounds members of the
     slink:VkPipelineDepthStencilStateCreateInfo structure are ignored.
