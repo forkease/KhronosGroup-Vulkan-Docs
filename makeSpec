@@ -67,6 +67,11 @@ if __name__ == '__main__':
         'b1.2' : [ 'VK_BASE_VERSION_1_2' ],
         'b1.3' : [ 'VK_BASE_VERSION_1_3' ],
         'b1.4' : [ 'VK_BASE_VERSION_1_4' ],
+        's1.0' : [ 'VK_SHADER_VERSION_1_0' ],
+        's1.1' : [ 'VK_SHADER_VERSION_1_1' ],
+        's1.2' : [ 'VK_SHADER_VERSION_1_2' ],
+        's1.3' : [ 'VK_SHADER_VERSION_1_3' ],
+        's1.4' : [ 'VK_SHADER_VERSION_1_4' ],
         'c1.0' : [ 'VK_COMPUTE_VERSION_1_0' ],
         'c1.1' : [ 'VK_COMPUTE_VERSION_1_1' ],
         'c1.2' : [ 'VK_COMPUTE_VERSION_1_2' ],
@@ -169,6 +174,7 @@ if __name__ == '__main__':
 
     versionNames = {
         'b': 'Base',
+        's': 'Shader',
         'c': 'Compute',
         'g': 'Graphics',
         'v': 'Full',

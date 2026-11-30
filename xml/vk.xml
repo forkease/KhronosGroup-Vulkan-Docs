@@ -20164,7 +20164,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <enum offset="1" extnumber="12" extends="VkResult" dir="-" name="VK_ERROR_VALIDATION_FAILED" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_0" number="1.0" depends="VK_BASE_VERSION_1_0" comment="Vulkan compute API interface definitions">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_SHADER_VERSION_1_0" number="1.0" depends="VK_BASE_VERSION_1_0" comment="Vulkan shader API interface definitions">
         <require comment="These types are part of the API, though not directly used in API commands or data structures">
             <type name="VkDispatchIndirectCommand" />
             <type name="VkPipelineCacheHeaderVersion" />
@@ -20284,7 +20284,9 @@ endif::VK_KHR_internally_synchronized_queues[]
             <command name="vkCmdPushConstants" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_0" number="1.0" depends="VK_BASE_VERSION_1_0" comment="Vulkan graphics API interface definitions">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_0" number="1.0" depends="VK_BASE_VERSION_1_0+VK_SHADER_VERSION_1_0" comment="TODO temp Vulkan compute API interface definitions">
+    </feature>
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_0" number="1.0" depends="VK_BASE_VERSION_1_0+VK_SHADER_VERSION_1_0" comment="Vulkan graphics API interface definitions">
         <require comment="API constants">
             <enum name="VK_ATTACHMENT_UNUSED" />
             <enum name="VK_SUBPASS_EXTERNAL" />
@@ -20651,7 +20653,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <command name="vkGetPhysicalDeviceSparseImageFormatProperties" supersededby="vkGetPhysicalDeviceSparseImageFormatProperties2" />
         </deprecate>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_1" number="1.1" depends="VK_COMPUTE_VERSION_1_0+VK_BASE_VERSION_1_1" comment="Vulkan compute 1.1 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_SHADER_VERSION_1_1" number="1.1" depends="VK_SHADER_VERSION_1_0+VK_BASE_VERSION_1_1" comment="Vulkan shader 1.1 API interface definitions.">
         <require comment="Promoted from VK_KHR_relaxed_block_layout, which has no API" />
         <require comment="Promoted from VK_KHR_storage_buffer_storage_class, which has no API" />
         <require comment="Originally based on VK_KHR_subgroup (extension 94), but the actual enum block used was, incorrectly, that of extension 95">
@@ -20720,7 +20722,9 @@ endif::VK_KHR_internally_synchronized_queues[]
             <type name="VkChromaLocation" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_1" number="1.1" depends="VK_GRAPHICS_VERSION_1_0+VK_BASE_VERSION_1_1" comment="Vulkan graphics 1.1 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_1" number="1.1" depends="VK_COMPUTE_VERSION_1_0+VK_BASE_VERSION_1_1+VK_SHADER_VERSION_1_1" comment="TODO temp Vulkan compute 1.1 API interface definitions.">
+    </feature>
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_1" number="1.1" depends="VK_GRAPHICS_VERSION_1_0+VK_BASE_VERSION_1_1+VK_SHADER_VERSION_1_1" comment="Vulkan graphics 1.1 API interface definitions.">
         <require comment="Promoted from VK_KHR_device_group">
             <enum extends="VkStructureType" extnumber="61" offset="3" name="VK_STRUCTURE_TYPE_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO" />
             <type name="VkDeviceGroupRenderPassBeginInfo" />
@@ -20844,7 +20848,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <command name="vkGetDeviceMemoryOpaqueCaptureAddress" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_2" number="1.2" depends="VK_COMPUTE_VERSION_1_1+VK_BASE_VERSION_1_2" comment="Vulkan compute 1.2 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_SHADER_VERSION_1_2" number="1.2" depends="VK_SHADER_VERSION_1_1+VK_BASE_VERSION_1_2" comment="Vulkan shader 1.2 API interface definitions.">
         <require comment="Promoted from VK_KHR_8bit_storage (extension 178)">
             <enum offset="0" extends="VkStructureType" extnumber="178" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES" />
             <type name="VkPhysicalDevice8BitStorageFeatures" />
@@ -20904,7 +20908,9 @@ endif::VK_KHR_internally_synchronized_queues[]
         <require comment="Promoted from VK_KHR_spirv_1_4 (extension 237)">
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_2" number="1.2" depends="VK_GRAPHICS_VERSION_1_1+VK_BASE_VERSION_1_2" comment="Vulkan graphics 1.2 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_2" number="1.2" depends="VK_COMPUTE_VERSION_1_1+VK_BASE_VERSION_1_2+VK_SHADER_VERSION_1_2" comment="TODO temp Vulkan compute 1.2 API interface definitions.">
+    </feature>
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_2" number="1.2" depends="VK_GRAPHICS_VERSION_1_1+VK_BASE_VERSION_1_2+VK_SHADER_VERSION_1_2" comment="Vulkan graphics 1.2 API interface definitions.">
         <require comment="Promoted from VK_KHR_draw_indirect_count (extension 170)">
             <command name="vkCmdDrawIndirectCount" />
             <command name="vkCmdDrawIndexedIndirectCount" />
@@ -21194,7 +21200,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <command name="vkGetDeviceImageSparseMemoryRequirements" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_3" number="1.3" depends="VK_COMPUTE_VERSION_1_2+VK_BASE_VERSION_1_3" comment="Vulkan compute 1.3 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_SHADER_VERSION_1_3" number="1.3" depends="VK_SHADER_VERSION_1_2+VK_BASE_VERSION_1_3" comment="Vulkan compute 1.3 API interface definitions.">
         <require comment="Promoted from VK_EXT_pipeline_creation_feedback (extension 193)">
             <enum offset="0" extends="VkStructureType" extnumber="193" name="VK_STRUCTURE_TYPE_PIPELINE_CREATION_FEEDBACK_CREATE_INFO" />
             <type name="VkPipelineCreationFeedbackFlagBits" />
@@ -21271,7 +21277,9 @@ endif::VK_KHR_internally_synchronized_queues[]
             <type name="VkPhysicalDeviceTexelBufferAlignmentProperties" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_3" number="1.3" depends="VK_GRAPHICS_VERSION_1_2+VK_BASE_VERSION_1_3" comment="Vulkan graphics 1.3 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_3" number="1.3" depends="VK_COMPUTE_VERSION_1_2+VK_BASE_VERSION_1_3+VK_SHADER_VERSION_1_3" comment="TODO temp Vulkan compute 1.3 API interface definitions.">
+    </feature>
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_3" number="1.3" depends="VK_GRAPHICS_VERSION_1_2+VK_BASE_VERSION_1_3+VK_SHADER_VERSION_1_3" comment="Vulkan graphics 1.3 API interface definitions.">
         <require comment="Promoted from VK_KHR_copy_commands2 (extension 338)">
             <enum offset="4" extends="VkStructureType" extnumber="338" name="VK_STRUCTURE_TYPE_BLIT_IMAGE_INFO_2" />
             <enum offset="5" extends="VkStructureType" extnumber="338" name="VK_STRUCTURE_TYPE_RESOLVE_IMAGE_INFO_2" />
@@ -21483,7 +21491,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             </comment>
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_4" number="1.4" depends="VK_COMPUTE_VERSION_1_3+VK_BASE_VERSION_1_4" comment="Vulkan compute 1.4 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_SHADER_VERSION_1_4" number="1.4" depends="VK_SHADER_VERSION_1_3+VK_BASE_VERSION_1_4" comment="Vulkan compute 1.4 API interface definitions.">
         <require comment="Promoted from VK_KHR_shader_subgroup_rotate (extension 417) 'Roadmap 2024'">
             <enum offset="0" extends="VkStructureType" extnumber="417" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES" />
             <enum bitpos="9" extends="VkSubgroupFeatureFlagBits" name="VK_SUBGROUP_FEATURE_ROTATE_BIT" />
@@ -21556,7 +21564,9 @@ endif::VK_KHR_internally_synchronized_queues[]
             <type name="VkPipelineRobustnessCreateInfo" />
         </require>
     </feature>
-    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_4" number="1.4" depends="VK_GRAPHICS_VERSION_1_3+VK_BASE_VERSION_1_4" comment="Vulkan graphics 1.4 API interface definitions.">
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_COMPUTE_VERSION_1_4" number="1.4" depends="VK_COMPUTE_VERSION_1_3+VK_BASE_VERSION_1_4+VK_SHADER_VERSION_1_4" comment="TODO temp Vulkan compute 1.4 API interface definitions.">
+    </feature>
+    <feature api="vulkan,vulkansc,vulkanbase" name="VK_GRAPHICS_VERSION_1_4" number="1.4" depends="VK_GRAPHICS_VERSION_1_3+VK_BASE_VERSION_1_4+VK_SHADER_VERSION_1_4" comment="Vulkan graphics 1.4 API interface definitions.">
         <require comment="Promoted from VK_KHR_load_store_op_none (extension 527) 'Roadmap 2024' (VK_ATTACHMENT_STORE_OP_NONE is defined in Vulkan 1.3)">
             <enum offset="0" extends="VkAttachmentLoadOp" extnumber="401" name="VK_ATTACHMENT_LOAD_OP_NONE" />
         </require>

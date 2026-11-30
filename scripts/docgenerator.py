@@ -33,6 +33,7 @@ def orgLevelKey(name):
 
     prefixes = (
         'VK_BASE_VERSION_',
+        'VK_SHADER_VERSION_',
         'VK_COMPUTE_VERSION_',
         'VK_GRAPHICS_VERSION_',
         'VK_VERSION_',
