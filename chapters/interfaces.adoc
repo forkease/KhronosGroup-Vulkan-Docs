@@ -109,10 +109,10 @@ The non-built-in variables listed by code:OpEntryPoint with the code:Input
 or code:Output storage class form the _user-defined variable interface_.
 These must: have <<formats-numericformat, numeric type>> or, recursively,
 composite types of such types.
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 If an implementation supports <<features-storageInputOutput16,
 pname:storageInputOutput16>>, components can: have a width of 16 bits.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 These variables must: be identified with a code:Location decoration and can:
 also be identified with a code:Component decoration.
 
@@ -138,12 +138,12 @@ endif::VK_EXT_transform_feedback[]
      as an code:OpTypeArray with an code:Element code:Type equivalent to the
      code:OpType* declaration of the output, and neither is a structure
      member; or
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[]
   ** if the <<features-maintenance4, pname:maintenance4>> feature is
      enabled, they are declared as code:OpTypeVector variables, and the
      output has a code:Component code:Count value higher than that of the
      input but the same code:Component code:Type; or
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[]
 ifdef::VK_NV_mesh_shader,VK_EXT_mesh_shader[]
   ** if the output is declared in a mesh shader as an code:OpTypeArray with
      an code:Element code:Type equivalent to the code:OpType* declaration of
@@ -205,10 +205,10 @@ value.
 Each individual 32-bit component of a vector is then further identified by a
 code:Component value.
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 16-bit scalar or vector values consume one code:Component slot per 16-bit
 component and must: be specified within a single code:Location.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 32-bit scalar or vector values consume one code:Component slot per 32-bit
 component and must: be specified within a single code:Location.
 64-bit scalar or vector values consume two consecutive code:Component slots
@@ -542,11 +542,11 @@ code:Index value as any other output variable declaration.
 
 Output values written by a fragment shader must: be declared with either
 code:OpTypeFloat or code:OpTypeInt, and a code:Width of 32.
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 If pname:storageInputOutput16 is supported, output values written by a
 fragment shader can: be also declared with either code:OpTypeFloat or
 code:OpTypeInt and a code:Width of 16.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 Composites of these types are also permitted.
 If the color attachment has a signed or unsigned normalized fixed-point
 format, color values are assumed to be floating-point and are converted to
@@ -767,15 +767,15 @@ A subpass input variable identified with an code:InputAttachmentIndex
 decoration of _i_ reads from the input attachment indicated by
 pname:pInputAttachments[_i_] member of sname:VkSubpassDescription.
 If the subpass input variable is declared as an array of size N,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or a runtime-sized array,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 it consumes consecutive input attachments, starting with the index
 specified.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 For runtime-sized arrays, the number of input attachment indices consumed is
 equal to slink:VkDescriptorSetLayoutBinding::pname:descriptorCount.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 There must: not be more than one input variable with the same
 code:InputAttachmentIndex whether explicitly declared or implied by an array
 declaration per image aspect.
@@ -1061,9 +1061,9 @@ with a storage class of code:Uniform, code:UniformConstant,
 ifdef::VK_QCOM_tile_shading[]
 code:TileAttachmentQCOM,
 endif::VK_QCOM_tile_shading[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 code:StorageBuffer,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 or code:PushConstant.
 For the fragment shader, this includes the <<interfaces-inputattachment,
 fragment input attachment interface>>.
@@ -1251,9 +1251,9 @@ endif::VK_EXT_descriptor_heap[]
 
 The _descriptor set interface_ is comprised of the shader variables with the
 storage class of
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 code:StorageBuffer,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 ifdef::VK_QCOM_tile_shading[]
 code:TileAttachmentQCOM,
 endif::VK_QCOM_tile_shading[]
@@ -1283,24 +1283,24 @@ following conditions:
     pname:shaderStorageImageWriteWithoutFormat>> feature is enabled and the
     shader module declares the code:StorageImageWriteWithoutFormat
     capability.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_format_feature_flags2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_format_feature_flags2[]
   * For code:OpImageWrite, if the image format supports
     ename:VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT and the
     shader module declares the code:StorageImageWriteWithoutFormat
     capability.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_format_feature_flags2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_format_feature_flags2[]
   * For code:OpImageRead or code:OpImageSparseRead, if the image format is
     listed in the <<formats-without-shader-storage-format,storage without
     format>> list and if the <<features-shaderStorageImageReadWithoutFormat,
     pname:shaderStorageImageReadWithoutFormat>> feature is enabled and the
     shader module declares the code:StorageImageReadWithoutFormat
     capability.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_format_feature_flags2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_format_feature_flags2[]
   * For code:OpImageRead or code:OpImageSparseRead, if the image format
     supports ename:VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT and
     the shader module declares the code:StorageImageReadWithoutFormat
     capability.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_format_feature_flags2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_format_feature_flags2[]
   * For code:OpImageRead, if code:Dim is code:SubpassData (indicating a read
     from an input attachment).
 
@@ -1317,7 +1317,7 @@ Such variables must: be:
     code:MatrixStride decorations as specified in
     <<interfaces-resources-layout,Offset and Stride Assignment>>.
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 Variables identified with the code:StorageBuffer storage class are used to
 access transparent buffer backed resources.
 Such variables must: be:
@@ -1327,18 +1327,18 @@ Such variables must: be:
   * laid out explicitly using the code:Offset, code:ArrayStride, and
     code:MatrixStride decorations as specified in
     <<interfaces-resources-layout,Offset and Stride Assignment>>.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 
-ifndef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifndef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 The code:Offset decoration for any variable in a code:Block must: not cause
 the space required for that variable to extend outside the range [eq]#[0,
 pname:maxUniformBufferRange)#.
 The code:Offset decoration for any variable in a code:BufferBlock must: not
 cause the space required for that variable to extend outside the range
 [eq]#[0, pname:maxStorageBufferRange)#.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 The code:Offset decoration for any member of a code:Block-decorated variable
 in the code:Uniform storage class must: not cause the space required for
 that variable to extend outside the range [eq]#[0,
@@ -1347,9 +1347,9 @@ The code:Offset decoration for any member of a code:Block-decorated variable
 in the code:StorageBuffer storage class must: not cause the space required
 for that variable to extend outside the range [eq]#[0,
 pname:maxStorageBufferRange)#.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 Variables identified with the code:Uniform storage class can: also be used
 to access transparent descriptor set backed resources when the variable is
 assigned to a descriptor set layout binding with a pname:descriptorType of
@@ -1359,7 +1359,7 @@ aggregated into arrays of that type.
 Further, the code:Offset decoration for any member of such a variable must:
 not cause the space required for that variable to extend outside the range
 [eq]#[0,pname:maxInlineUniformBlockSize)#.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 
 ifdef::VK_QCOM_tile_shading[]
 _Storage tile attachment_ and _sampled tile attachment_ variables declared
@@ -1398,7 +1398,7 @@ to allow dynamically uniform or non-uniform expressions, as described below:
   * Storage images (except storage texel buffers and input attachments):
   ** Dynamically uniform: pname:shaderStorageImageArrayDynamicIndexing and
      code:StorageImageArrayDynamicIndexing
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   ** Non-uniform: pname:shaderStorageImageArrayNonUniformIndexing and
      code:StorageImageArrayNonUniformIndexing
   * Storage texel buffers:
@@ -1411,12 +1411,12 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
      and code:InputAttachmentArrayDynamicIndexing
   ** Non-uniform: pname:shaderInputAttachmentArrayNonUniformIndexing and
      code:InputAttachmentArrayNonUniformIndexing
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * Sampled images (except uniform texel buffers), samplers and combined
     image samplers:
   ** Dynamically uniform: pname:shaderSampledImageArrayDynamicIndexing and
      code:SampledImageArrayDynamicIndexing
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   ** Non-uniform: pname:shaderSampledImageArrayNonUniformIndexing and
      code:SampledImageArrayNonUniformIndexing
   * Uniform texel buffers:
@@ -1424,21 +1424,21 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
      and code:UniformTexelBufferArrayDynamicIndexing
   ** Non-uniform: pname:shaderUniformTexelBufferArrayNonUniformIndexing and
      code:UniformTexelBufferArrayNonUniformIndexing
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * Uniform buffers:
   ** Dynamically uniform: pname:shaderUniformBufferArrayDynamicIndexing and
      code:UniformBufferArrayDynamicIndexing
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   ** Non-uniform: pname:shaderUniformBufferArrayNonUniformIndexing and
      code:UniformBufferArrayNonUniformIndexing
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * Storage buffers:
   ** Dynamically uniform: pname:shaderStorageBufferArrayDynamicIndexing and
      code:StorageBufferArrayDynamicIndexing
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   ** Non-uniform: pname:shaderStorageBufferArrayNonUniformIndexing and
      code:StorageBufferArrayNonUniformIndexing
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 ifdef::VK_NV_ray_tracing,VK_KHR_acceleration_structure[]
   * Acceleration structures:
   ** Dynamically uniform: Always supported.
@@ -1460,7 +1460,7 @@ ifdef::VK_ARM_tensors[]
      code:StorageTensorArrayNonUniformIndexingARM
 endif::VK_ARM_tensors[]
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 [NOTE]
 ====
 Implementations must take care when implementing this if subgroups are not
@@ -1471,19 +1471,19 @@ resource access, the implementation is responsible for ensuring that indices
 that are only dynamically uniform across the invocation group still function
 as expected if they advertise the respective feature.
 ====
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion,VK_EXT_fragment_density_map[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion,VK_EXT_fragment_density_map[]
 A combined image sampler in an array that
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 enables sampler {YCbCr} conversion
 ifdef::VK_EXT_fragment_density_map[or]
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 ifdef::VK_EXT_fragment_density_map[]
 samples a <<samplers-subsamplesampler,subsampled image>>
 endif::VK_EXT_fragment_density_map[]
 must: only be indexed by constant integral expressions.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion,VK_EXT_fragment_density_map[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion,VK_EXT_fragment_density_map[]
 
 [[interfaces-resources-correspondence]]
 .Shader Resource and Descriptor Type Correspondence
@@ -1507,9 +1507,9 @@ endif::VK_EXT_descriptor_heap[]
 | storage buffer         | ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER or
                            ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC
 | input attachment       | ename:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 | inline uniform block   | ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 ifdef::VK_NV_ray_tracing,VK_KHR_acceleration_structure[]
 | acceleration structure |
 ifdef::VK_KHR_acceleration_structure[ename:VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR]
@@ -1553,27 +1553,27 @@ ifdef::VK_QCOM_tile_shading[or code:TileAttachmentQCOM]
 | uniform buffer
         | code:Uniform         | code:OpTypeStruct
         | code:Block, code:Offset, (code:ArrayStride), (code:MatrixStride)
-ifndef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifndef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 | storage buffer
         | code:Uniform         | code:OpTypeStruct
         | code:BufferBlock, code:Offset, (code:ArrayStride), (code:MatrixStride)
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 .2+<.^| storage buffer
         | code:Uniform         .2+<.^| code:OpTypeStruct
         | code:BufferBlock, code:Offset, (code:ArrayStride), (code:MatrixStride)
         | code:StorageBuffer | code:Block, code:Offset, (code:ArrayStride), (code:MatrixStride)
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_storage_buffer_storage_class[]
 | input attachment
         | code:UniformConstant
 ifdef::VK_QCOM_tile_shading[or code:TileAttachmentQCOM]
         | code:OpTypeImage (code:Dim=code:SubpassData, code:Sampled=2)
         | code:InputAttachmentIndex
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 | inline uniform block
         | code:Uniform | code:OpTypeStruct
         | code:Block, code:Offset, (code:ArrayStride), (code:MatrixStride)
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 ifdef::VK_NV_ray_tracing,VK_KHR_acceleration_structure[]
 | acceleration structure
         | code:UniformConstant | code:OpTypeAccelerationStructureKHR |
@@ -1640,16 +1640,16 @@ assigned that binding value.
 The decorated array must: have an code:Element code:Type corresponding to a
 descriptor type, and the size of the array must: be no larger than the
 number of descriptors in the binding.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 If the array is runtime-sized, then array elements greater than or equal to
 the size of that binding in the bound descriptor set must: not be used.
 If the array is runtime-sized, the <<features-runtimeDescriptorArray,
 pname:runtimeDescriptorArray>> feature must: be enabled and the
 code:RuntimeDescriptorArray capability must: be declared.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifndef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifndef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 The array must: not be runtime-sized.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 The index of each element of the array is referred to as the _arrayElement_.
 For the purposes of interface matching and descriptor set
 <<descriptors-sets-updates,operations>>, if a resource variable is not an
@@ -1754,52 +1754,52 @@ code:OpTypeSampler, and some could be code:OpTypeSampledImage.
 |====
 | Resources per Stage                   | Resource Types
 .2+<.^| pname:maxPerStageDescriptorSamplers
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindSamplers
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | sampler           | combined image sampler
 ifndef::VK_QCOM_image_processing[]
 .3+<.^| pname:maxPerStageDescriptorSampledImages
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindSampledImages
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | sampled image     | combined image sampler | uniform texel buffer
 endif::VK_QCOM_image_processing[]
 ifdef::VK_QCOM_image_processing[]
 .5+<.^| pname:maxPerStageDescriptorSampledImages
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindSampledImages
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | sampled image     | combined image sampler | uniform texel buffer +
             | sample weight image | block matching image
 endif::VK_QCOM_image_processing[]
 .2+<.^| pname:maxPerStageDescriptorStorageImages
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindStorageImages
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | storage image     | storage texel buffer
 .2+<.^| pname:maxPerStageDescriptorUniformBuffers
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindUniformBuffers
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | uniform buffer    | uniform buffer dynamic
 .2+<.^| pname:maxPerStageDescriptorStorageBuffers
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindStorageBuffers
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | storage buffer    | storage buffer dynamic
 | pname:maxPerStageDescriptorInputAttachments
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindInputAttachments
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | input attachment^1^
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 | pname:maxPerStageDescriptorInlineUniformBlocks
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 or pname:maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
             | inline uniform block
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 ifdef::VK_NV_ray_tracing,VK_KHR_acceleration_structure[]
 |
 ifdef::VK_NV_ray_tracing[sname:VkPhysicalDeviceRayTracingPropertiesNV::pname:maxDescriptorSetAccelerationStructures]
@@ -1932,7 +1932,7 @@ similarly defined as follows:
   * A matrix type inherits extended alignment from the equivalent array
     declaration.
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_relaxed_block_layout[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_relaxed_block_layout[]
 
 A member is defined to _improperly straddle_ if either of the following are
 true:
@@ -1944,7 +1944,7 @@ true:
     code:Offset decorations placing its first byte at a non-integer multiple
     of 16.
 
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_relaxed_block_layout[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_relaxed_block_layout[]
 
 [[interfaces-resources-standard-layout]]
 *Standard Buffer Layout*
@@ -1955,12 +1955,12 @@ If the structure is contained in pointer types of multiple storage classes,
 it must: satisfy the requirements for every storage class used to reference
 it.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
   . If the <<features-scalarBlockLayout, pname:scalarBlockLayout>> feature
     is enabled and the storage class is code:Uniform, code:StorageBuffer,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     code:PhysicalStorageBuffer,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 ifdef::VK_KHR_ray_tracing_pipeline[]
     code:ShaderRecordBufferKHR,
 endif::VK_KHR_ray_tracing_pipeline[]
@@ -1970,35 +1970,35 @@ ifdef::VK_EXT_descriptor_heap[]
     with either code:SamplerHeapEXT or code:ResourceHeapEXT,
 endif::VK_EXT_descriptor_heap[]
     then every member must: be aligned according to its scalar alignment.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
 ifdef::VK_KHR_workgroup_memory_explicit_layout[]
   . If the <<features-workgroupMemoryExplicitLayoutScalarBlockLayout,
     pname:workgroupMemoryExplicitLayoutScalarBlockLayout>> feature is
     enabled and the storage class is code:Workgroup then every member must:
     be aligned according to its scalar alignment.
 endif::VK_KHR_workgroup_memory_explicit_layout[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_relaxed_block_layout[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_relaxed_block_layout[]
   . All vectors must: be aligned according to their scalar alignment.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_relaxed_block_layout[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_relaxed_block_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
   . If the <<features-uniformBufferStandardLayout,
     pname:uniformBufferStandardLayout>> feature is not enabled, then any
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
-ifndef::VK_COMPUTE_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
+ifndef::VK_SHADER_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
   . Any
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
     member of an code:OpTypeStruct with a storage class of code:Uniform and
     a decoration of code:Block must: be aligned according to its extended
     alignment.
   . Every other member must: be aligned according to its base alignment.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
 [NOTE]
 ====
 Even if scalar alignment is supported, it is generally more performant to
 use the _base alignment_.
 ====
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
 
 The memory layout must: obey the following rules:
 
@@ -2014,20 +2014,20 @@ endif::VK_EXT_descriptor_heap[]
     or code:MatrixStride decoration must: be a multiple of the alignment of
     the array or matrix as defined above.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout,VK_KHR_workgroup_memory_explicit_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout,VK_KHR_workgroup_memory_explicit_layout[]
 If one of the conditions below applies
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
   * The storage class is code:Uniform, code:StorageBuffer,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     code:PhysicalStorageBuffer,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 ifdef::VK_KHR_ray_tracing_pipeline[]
     code:ShaderRecordBufferKHR,
 endif::VK_KHR_ray_tracing_pipeline[]
     or code:PushConstant, and the <<features-scalarBlockLayout,
     pname:scalarBlockLayout>> feature is not enabled.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
 ifdef::VK_KHR_workgroup_memory_explicit_layout[]
   * The storage class is code:Workgroup, and either the structure member is
     not part of a code:Block or the
@@ -2038,11 +2038,11 @@ endif::VK_KHR_workgroup_memory_explicit_layout[]
   * The storage class is any other storage class.
 
 the memory layout must: also obey the following rules:
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout,VK_KHR_workgroup_memory_explicit_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout,VK_KHR_workgroup_memory_explicit_layout[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_relaxed_block_layout[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_relaxed_block_layout[]
   * Vectors must: not improperly straddle, as defined above.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_relaxed_block_layout[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_relaxed_block_layout[]
   * The code:Offset decoration of a member must: not place it between the
     end of a structure, an array, or a matrix and the next multiple of the
     alignment of that structure, array, or matrix.
@@ -2753,7 +2753,7 @@ time value passed in to code:OpTraceRayMotionNV which called this shader.
 endif::VK_NV_ray_tracing_motion_blur[]
 
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
 [[interfaces-builtin-variables-deviceindex]]
 [open,refpage='DeviceIndex',desc='Index of the device executing the shader',type='builtins']
 --
@@ -2778,7 +2778,7 @@ slink:VkDeviceGroupDeviceCreateInfo.
     scalar 32-bit integer value
 ****
 --
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
 
 ifdef::VK_GRAPHICS_VERSION_1_1,VK_KHR_shader_draw_parameters[]
 [[interfaces-builtin-variables-drawindex]]
@@ -3952,7 +3952,7 @@ decorated with code:PerViewNV will take on the value of array element
 --
 endif::VK_NV_mesh_shader[]
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 [[interfaces-builtin-variables-numsubgroups]]
 [open,refpage='NumSubgroups',desc='Number of subgroups in a workgroup',type='builtins']
 --
@@ -3977,7 +3977,7 @@ make that variable contain the number of subgroups in the local workgroup.
     scalar 32-bit integer value
 ****
 --
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 [[interfaces-builtin-variables-numworkgroups]]
 [open,refpage='NumWorkgroups',desc='Number of workgroups in a dispatch',type='builtins']
@@ -5018,7 +5018,7 @@ This variable is in the range [eq]#[0, code:SMCountNV-1]#.
 --
 endif::VK_NV_shader_sm_builtins[]
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 [[interfaces-builtin-variables-subgroupid]]
 [open,refpage='SubgroupId',desc='Subgroup ID ',type='builtins']
 --
@@ -5044,9 +5044,9 @@ This variable is in range [0, code:NumSubgroups-1].
     scalar 32-bit integer value
 ****
 --
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_EXT_shader_subgroup_ballot[]
+ifdef::VK_SHADER_VERSION_1_1,VK_EXT_shader_subgroup_ballot[]
 [[interfaces-builtin-variables-sgeq]]
 [open,refpage='SubgroupEqMask',desc='Mask of shader invocations in a subgroup with the same subgroup local invocation ID',type='builtins']
 --
@@ -5202,7 +5202,7 @@ This variable is in range [0,code:SubgroupSize-1].
 ====
 There is no direct relationship between code:SubgroupLocalInvocationId and
 code:LocalInvocationId or code:LocalInvocationIndex.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 If the shader was created with <<shaders-full-subgroups, full subgroups>>,
 applications can compute their own local invocation index to serve the same
 purpose:
@@ -5213,7 +5213,7 @@ code:SubgroupSize#
 If full subgroups are not enabled, some subgroups may be dispatched with
 inactive invocations that do not correspond to a local workgroup invocation,
 making the value of [eq]#index# unreliable.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 ====
 
 .Valid Usage
@@ -5239,7 +5239,7 @@ make that variable contain the implementation-dependent
 <<limits-subgroupSize, number of invocations in a subgroup>>.
 This value must: be a power-of-two integer.
 +
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 If the shader was created with <<shaders-varying-subgroup-size, varying
 subgroup size allowed>>, the code:SubgroupSize decorated variable will
 contain the subgroup size for each subgroup that gets dispatched.
@@ -5254,10 +5254,10 @@ value.
 +
 If the shader does not allow <<shaders-varying-subgroup-size, varying
 subgroup sizes>>, the
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
-ifndef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifndef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 The
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 variable decorated with code:SubgroupSize will match <<limits-subgroupSize,
 pname:subgroupSize>>.
 +
@@ -5274,7 +5274,7 @@ subgroup is 128.
     scalar 32-bit integer value
 ****
 --
-endif::VK_COMPUTE_VERSION_1_1,VK_EXT_shader_subgroup_ballot[]
+endif::VK_SHADER_VERSION_1_1,VK_EXT_shader_subgroup_ballot[]
 
 ifdef::VK_NV_mesh_shader[]
 [[interfaces-builtin-variables-taskcount]]
@@ -5969,7 +5969,7 @@ commands in each dimension.
 
 code:WorkgroupSize::
 
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
 [NOTE]
 ====
 SPIR-V 1.6 deprecated code:WorkgroupSize in favor of using the
@@ -5977,13 +5977,13 @@ code:LocalSizeId Execution Mode instead.
 Support for code:LocalSizeId was added with `apiext:VK_KHR_maintenance4` and
 promoted to core in Version 1.3.
 ====
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 
 Decorating an object with the code:WorkgroupSize built-in decoration will
 make that object contain the dimensions of a local workgroup.
 If an object is decorated with the code:WorkgroupSize decoration, this takes
 precedence over any code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
 execution mode.
 
 .Valid Usage

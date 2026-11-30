@@ -1462,11 +1462,11 @@ Importing memory must: not increase overall heap usage within a system.
 However, it must: affect the following per-process values:
 
   * slink:VkPhysicalDeviceLimits::pname:maxMemoryAllocationCount
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_maintenance3,VK_EXT_memory_budget[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_maintenance3,VK_EXT_memory_budget[]
 ifdef::VK_EXT_memory_budget[]
   * slink:VkPhysicalDeviceMemoryBudgetPropertiesEXT::pname:heapUsage
 endif::VK_EXT_memory_budget[]
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_maintenance3,VK_EXT_memory_budget[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_maintenance3,VK_EXT_memory_budget[]
 
 When performing a memory import operation, it is the responsibility of the
 application to ensure the external handles and their associated payloads
@@ -5810,7 +5810,7 @@ ifdef::VK_ARM_tensors[, protected tensors, ]
   ** Unprotected queue operations
   ** Protected queue operations
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
 [NOTE]
 ====
 When the <<features-protectedMemory, pname:protectedMemory>> feature is
@@ -5824,7 +5824,7 @@ in protected command buffers, and pipelines created with
 ename:VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT may only be recorded in
 unprotected command buffers.
 ====
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
 
 
 [[memory-protected-access-rules]]

@@ -154,11 +154,11 @@ endif::VK_NV_extended_sparse_address_space[]
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_SAMPLER or
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     A descriptor is accessible to a shader stage when the pname:stageFlags
     member of the sname:VkDescriptorSetLayoutBinding structure has the bit
     for that shader stage set.
@@ -170,11 +170,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER or
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     A descriptor is accessible to a shader stage when the pname:stageFlags
     member of the sname:VkDescriptorSetLayoutBinding structure has the bit
     for that shader stage set.
@@ -187,11 +187,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER or
     ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     A descriptor is accessible to a pipeline shader stage when the
     pname:stageFlags member of the sname:VkDescriptorSetLayoutBinding
     structure has the bit for that shader stage set.
@@ -205,11 +205,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
     ename:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, or
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     A descriptor is accessible to a pipeline shader stage when the
     pname:stageFlags member of the sname:VkDescriptorSetLayoutBinding
     structure has the bit for that shader stage set.
@@ -221,11 +221,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     pipeline layout.
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, or
     ename:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     A descriptor is accessible to a pipeline shader stage when the
     pname:stageFlags member of the sname:VkDescriptorSetLayoutBinding
     structure has the bit for that shader stage set.
@@ -237,11 +237,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     pipeline layout, as well as the maximum usable input attachment index.
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT
     count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     A descriptor is accessible to a pipeline shader stage when the
     pname:stageFlags member of the sname:VkDescriptorSetLayoutBinding
     structure has the bit for that shader stage set.
@@ -288,11 +288,11 @@ splitting a subpass with too many input attachments into multiple subpasses.
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC,
     ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC, or
     ename:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     For the fragment shader stage the framebuffer color attachments also
     count against this limit.
   * [[limits-maxDescriptorSetSamplers]] pname:maxDescriptorSetSamplers is
@@ -301,11 +301,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_SAMPLER or
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-sampler>> and <<descriptors-combinedimagesampler>>.
   * [[limits-maxDescriptorSetUniformBuffers]]
     pname:maxDescriptorSetUniformBuffers is the maximum number of uniform
@@ -313,11 +313,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER or
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-uniformbuffer>> and
     <<descriptors-uniformbufferdynamic>>.
   * [[limits-maxDescriptorSetUniformBuffersDynamic]]
@@ -326,11 +326,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-uniformbufferdynamic>>.
   * [[limits-maxDescriptorSetStorageBuffers]]
     pname:maxDescriptorSetStorageBuffers is the maximum number of storage
@@ -338,11 +338,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER or
     ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-storagebuffer>> and
     <<descriptors-storagebufferdynamic>>.
   * [[limits-maxDescriptorSetStorageBuffersDynamic]]
@@ -351,11 +351,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Descriptors with a type of
     ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC count against this
     limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-storagebufferdynamic>>.
   * [[limits-maxDescriptorSetSampledImages]]
     pname:maxDescriptorSetSampledImages is the maximum number of sampled
@@ -364,11 +364,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
     ename:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, or
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-combinedimagesampler>>, <<descriptors-sampledimage>>,
     and <<descriptors-uniformtexelbuffer>>.
   * [[limits-maxDescriptorSetStorageImages]]
@@ -376,11 +376,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     images that can: be included in a pipeline layout.
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, or
     ename:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-storageimage>>, and
     <<descriptors-storagetexelbuffer>>.
   * [[limits-maxDescriptorSetInputAttachments]]
@@ -388,11 +388,11 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     attachments that can: be included in a pipeline layout.
     Descriptors with a type of ename:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT
     count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptors in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     See <<descriptors-inputattachment>>.
   * [[limits-maxVertexInputAttributes]] pname:maxVertexInputAttributes is
     the maximum number of vertex input attributes that can: be specified for
@@ -520,7 +520,7 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     pname:maxComputeWorkGroupInvocations is the maximum total number of
     compute shader invocations in a single local workgroup.
     The product of the X, Y, and Z sizes, as specified by the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode in shader modules or by the object decorated by the
     code:WorkgroupSize decoration, must: be less than or equal to this
     limit.
@@ -530,7 +530,7 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     Y, and Z dimensions, respectively.
     The pname:x, pname:y, and pname:z sizes, as specified by the
     code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode or by the object decorated by the code:WorkgroupSize
     decoration in shader modules, must: be less than or equal to the
     corresponding limit.
@@ -620,7 +620,7 @@ accordingly.
     in bytes, for the pname:offset member of the
     slink:VkBufferViewCreateInfo structure for texel buffers.
     The value must: be a power of two.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
     This limit is equivalent to the maximum of the
     <<limits-uniformTexelBufferOffsetAlignmentBytes,
     pname:uniformTexelBufferOffsetAlignmentBytes>> and
@@ -644,11 +644,11 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
     If the <<features-texelBufferAlignment, pname:texelBufferAlignment>>
     feature is not enabled, the effective alignment requirement for any
     format is pname:minTexelBufferOffsetAlignment.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
-ifndef::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
+ifndef::VK_SHADER_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
     The effective alignment requirement is
     pname:minTexelBufferOffsetAlignment, and
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
     slink:VkBufferViewCreateInfo::pname:offset must: be a multiple of this
     value.
   * [[limits-minUniformBufferOffsetAlignment]]
@@ -936,7 +936,7 @@ tname:VkSampleCountFlags is a bitmask type for setting a mask of zero or
 more elink:VkSampleCountFlagBits.
 --
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 [open,refpage='VkPhysicalDevicePushDescriptorProperties',desc='Structure describing push descriptor limits that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDevicePushDescriptorProperties structure is defined as:
@@ -952,8 +952,8 @@ endif::VK_KHR_push_descriptor[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_KHR_push_descriptor-properties[]
   * [[{anchor-prefix}limits-maxPushDescriptors]] pname:maxPushDescriptors is
     the maximum number of descriptors that can: be used in a descriptor set
@@ -966,7 +966,7 @@ include::{chapters}/limits.adoc[tag=limits_desc]
 
 include::{generated}/validity/structs/VkPhysicalDevicePushDescriptorProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 
 ifdef::VK_GRAPHICS_VERSION_1_1,VK_KHR_multiview[]
 [open,refpage='VkPhysicalDeviceMultiviewProperties',desc='Structure describing multiview limits that can be supported by an implementation',type='structs']
@@ -1003,7 +1003,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceMultiviewProperties.adoc[]
 --
 endif::VK_GRAPHICS_VERSION_1_1,VK_KHR_multiview[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_shader_float_controls[]
 [open,refpage='VkPhysicalDeviceFloatControlsProperties',desc='Structure describing properties supported by VK_KHR_shader_float_controls',type='structs']
 --
 The sname:VkPhysicalDeviceFloatControlsProperties structure is defined as:
@@ -1019,8 +1019,8 @@ endif::VK_KHR_shader_float_controls[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_shader_float_controls-properties[]
   * [[{anchor-prefix}features-denormBehaviorIndependence]]
     pname:denormBehaviorIndependence is a
@@ -1148,7 +1148,7 @@ endif::VK_KHR_shader_float_controls[]
   * ename:VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_NONE specifies that shader
     float controls for all bit widths must: be set identically.
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_shader_float_controls[]
 
 ifdef::VK_EXT_discard_rectangles[]
 [open,refpage='VkPhysicalDeviceDiscardRectanglePropertiesEXT',desc='Structure describing discard rectangle limits that can be supported by an implementation',type='structs']
@@ -1311,7 +1311,7 @@ include::{generated}/validity/structs/VkPhysicalDevicePointClippingProperties.ad
 --
 endif::VK_GRAPHICS_VERSION_1_1,VK_KHR_maintenance2[]
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 [open,refpage='VkPhysicalDeviceSubgroupProperties',desc='Structure describing subgroup support for an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceSubgroupProperties structure is defined as:
@@ -1325,8 +1325,8 @@ include::{generated}/api/structs/VkPhysicalDeviceSubgroupProperties.adoc[]
 // This language is similar to VkPhysicalDeviceVulkan11Properties but not quite identical enough to transclude
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // These members have different names in VkPhysicalDeviceVulkan11Properties
 :supportedStages: supportedStages
 :supportedOperations: supportedOperations
@@ -1384,10 +1384,10 @@ advertises support with a slink:VkExtensionProperties::pname:specVersion
 greater than or equal to 2, and the <<features-shaderSubgroupRotate,
 pname:shaderSubgroupRotate>> feature is supported,
 ename:VK_SUBGROUP_FEATURE_ROTATE_BIT must: be returned in
-ifdef::VK_COMPUTE_VERSION_1_2[]
+ifdef::VK_SHADER_VERSION_1_2[]
 slink:VkPhysicalDeviceVulkan11Properties::pname:subgroupSupportedOperations
 and
-endif::VK_COMPUTE_VERSION_1_2[]
+endif::VK_SHADER_VERSION_1_2[]
 slink:VkPhysicalDeviceSubgroupProperties::pname:supportedOperations.
 If apiext:VK_KHR_shader_subgroup_rotate is supported, and the implementation
 advertises support with a slink:VkExtensionProperties::pname:specVersion
@@ -1395,21 +1395,21 @@ greater than or equal to 2, and the
 <<features-shaderSubgroupRotateClustered,
 pname:shaderSubgroupRotateClustered>> feature is supported,
 ename:VK_SUBGROUP_FEATURE_ROTATE_CLUSTERED_BIT must: be returned in
-ifdef::VK_COMPUTE_VERSION_1_2[]
+ifdef::VK_SHADER_VERSION_1_2[]
 slink:VkPhysicalDeviceVulkan11Properties::pname:subgroupSupportedOperations
 and
-endif::VK_COMPUTE_VERSION_1_2[]
+endif::VK_SHADER_VERSION_1_2[]
 slink:VkPhysicalDeviceSubgroupProperties::pname:supportedOperations.
 endif::VK_KHR_shader_subgroup_rotate[]
 
-ifdef::VK_COMPUTE_VERSION_1_4[]
+ifdef::VK_SHADER_VERSION_1_4[]
 If Vulkan 1.4 is supported, ename:VK_SUBGROUP_FEATURE_ROTATE_BIT and
 ename:VK_SUBGROUP_FEATURE_ROTATE_CLUSTERED_BIT must: be returned in
 slink:VkPhysicalDeviceSubgroupProperties::pname:supportedOperations and
 slink:VkPhysicalDeviceVulkan11Properties::pname:subgroupSupportedOperations.
-endif::VK_COMPUTE_VERSION_1_4[]
+endif::VK_SHADER_VERSION_1_4[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 [NOTE]
 ====
 ename:VK_SUBGROUP_FEATURE_ROTATE_BIT and
@@ -1422,7 +1422,7 @@ pname:shaderSubgroupRotateClustered>> features to determine and enable
 support.
 These bits are advertised here for consistency and for future dependencies.
 ====
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 
 ifdef::VK_EXT_shader_subgroup_partitioned[]
 If the <<features-shaderSubgroupPartitioned,
@@ -1438,10 +1438,10 @@ include::{generated}/validity/structs/VkPhysicalDeviceSubgroupProperties.adoc[]
 --
 Bits which can: be set in
 slink:VkPhysicalDeviceSubgroupProperties::pname:supportedOperations
-ifdef::VK_COMPUTE_VERSION_1_2[]
+ifdef::VK_SHADER_VERSION_1_2[]
 and
 slink:VkPhysicalDeviceVulkan11Properties::pname:subgroupSupportedOperations
-endif::VK_COMPUTE_VERSION_1_2[]
+endif::VK_SHADER_VERSION_1_2[]
 to specify supported <<shaders-group-operations, group operations>> with
 <<shaders-scope-subgroup, subgroup scope>> are:
 
@@ -1479,7 +1479,7 @@ ifdef::VK_EXT_shader_subgroup_partitioned,VK_NV_shader_subgroup_partitioned[]
     accept SPIR-V shader modules containing the
     code:GroupNonUniformPartitionedEXT capability.
 endif::VK_EXT_shader_subgroup_partitioned,VK_NV_shader_subgroup_partitioned[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
   * [[features-subgroup-rotate]] ename:VK_SUBGROUP_FEATURE_ROTATE_BIT
     specifies the device will accept SPIR-V shader modules containing the
     code:GroupNonUniformRotateKHR capability.
@@ -1487,7 +1487,7 @@ ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
     ename:VK_SUBGROUP_FEATURE_ROTATE_CLUSTERED_BIT specifies the device will
     accept SPIR-V shader modules that use the code:ClusterSize operand to
     code:OpGroupNonUniformRotateKHR.
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 --
 
 [open,refpage='VkSubgroupFeatureFlags',desc='Bitmask of VkSubgroupFeatureFlagBits',type='flags']
@@ -1498,7 +1498,7 @@ tname:VkSubgroupFeatureFlags is a bitmask type for setting a mask of zero or
 more elink:VkSubgroupFeatureFlagBits.
 --
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 [open,refpage='VkPhysicalDeviceSubgroupSizeControlProperties',desc='Structure describing the control subgroup size properties of an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceSubgroupSizeControlProperties structure is defined
@@ -1515,8 +1515,8 @@ endif::VK_EXT_subgroup_size_control[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_subgroup_size_control-properties[]
   * [[{anchor-prefix}limits-minSubgroupSize]] pname:minSubgroupSize is the
     minimum subgroup size supported by this device.
@@ -1553,8 +1553,8 @@ pname:minSubgroupSize must: be greater than or equal to 4.
 
 include::{generated}/validity/structs/VkPhysicalDeviceSubgroupSizeControlProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_1[]
 
 ifdef::VK_EXT_blend_operation_advanced[]
 [open,refpage='VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT',desc='Structure describing advanced blending limits that can be supported by an implementation',type='structs']
@@ -1669,7 +1669,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceVertexAttributeDivisorProp
 --
 endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_vertex_attribute_divisor[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 [open,refpage='VkPhysicalDeviceSamplerFilterMinmaxProperties',desc='Structure describing sampler filter minmax limits that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceSamplerFilterMinmaxProperties structure is defined
@@ -1686,8 +1686,8 @@ endif::VK_EXT_sampler_filter_minmax[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_EXT_sampler_filter_minmax-properties[]
   * [[{anchor-prefix}limits-filterMinmaxSingleComponentFormats]]
     pname:filterMinmaxSingleComponentFormats is a boolean value indicating
@@ -1737,7 +1737,7 @@ does not apply and image component mapping works as normal.
 
 include::{generated}/validity/structs/VkPhysicalDeviceSamplerFilterMinmaxProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 
 ifdef::VK_BASE_VERSION_1_1[]
 [open,refpage='VkPhysicalDeviceProtectedMemoryProperties',desc='Structure describing protected memory properties that can be supported by an implementation',type='structs']
@@ -1774,7 +1774,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceProtectedMemoryProperties.
 --
 endif::VK_BASE_VERSION_1_1[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_maintenance3[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_maintenance3[]
 [open,refpage='VkPhysicalDeviceMaintenance3Properties',desc='Structure describing descriptor set properties',type='structs']
 --
 The sname:VkPhysicalDeviceMaintenance3Properties structure is defined as:
@@ -1790,8 +1790,8 @@ endif::VK_KHR_maintenance3[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_maintenance3-properties[]
   * [[{anchor-prefix}limits-maxPerSetDescriptors]]
     pname:maxPerSetDescriptors is a maximum number of descriptors (summed
@@ -1812,7 +1812,7 @@ include::{chapters}/limits.adoc[tag=limits_desc]
 
 include::{generated}/validity/structs/VkPhysicalDeviceMaintenance3Properties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_maintenance3[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_maintenance3[]
 
 ifdef::VK_BASE_VERSION_1_3,VK_KHR_maintenance4[]
 [open,refpage='VkPhysicalDeviceMaintenance4Properties',desc='Structure describing various implementation-defined properties introduced with VK_KHR_maintenance4',type='structs']
@@ -2291,7 +2291,7 @@ include::{generated}/api/structs/VkPhysicalDeviceMeshShaderPropertiesNV.adoc[]
   * pname:maxTaskWorkGroupInvocations is the maximum total number of task
     shader invocations in a single local workgroup.
     The product of the X, Y, and Z sizes, as specified by the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode in shader modules or by the object decorated by the
     code:WorkgroupSize decoration, must: be less than or equal to this
     limit.
@@ -2301,7 +2301,7 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     Y, and Z dimensions, respectively.
     The pname:x, pname:y, and pname:z sizes, as specified by the
     code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode or by the object decorated by the code:WorkgroupSize
     decoration in shader modules, must: be less than or equal to the
     corresponding limit.
@@ -2312,7 +2312,7 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
   * pname:maxMeshWorkGroupInvocations is the maximum total number of mesh
     shader invocations in a single local workgroup.
     The product of the X, Y, and Z sizes, as specified by the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode in shader modules or by the object decorated by the
     code:WorkgroupSize decoration, must: be less than or equal to this
     limit.
@@ -2322,7 +2322,7 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     Y, and Z dimensions, respectively.
     The pname:x, pname:y, and pname:z sizes, as specified by the
     code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode or by the object decorated by the code:WorkgroupSize
     decoration in shader modules, must: be less than or equal to the
     corresponding limit.
@@ -2529,7 +2529,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceMeshShaderPropertiesEXT.ad
 --
 endif::VK_EXT_mesh_shader[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 [open,refpage='VkPhysicalDeviceDescriptorIndexingProperties',desc='Structure describing descriptor indexing properties that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceDescriptorIndexingProperties structure is defined
@@ -2546,8 +2546,8 @@ endif::VK_EXT_descriptor_indexing[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_EXT_descriptor_indexing-properties[]
   * [[{anchor-prefix}limits-maxUpdateAfterBindDescriptorsInAllPools]]
     pname:maxUpdateAfterBindDescriptorsInAllPools is the maximum number of
@@ -2602,10 +2602,10 @@ ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
     pname:descriptorBindingStorageTexelBufferUpdateAfterBind.
     If this is ename:VK_FALSE, then either pname:robustBufferAccess must: be
     disabled or all of these update-after-bind features must: be disabled.
-ifdef::VK_EXT_pipeline_robustness,VK_COMPUTE_VERSION_1_4[]
+ifdef::VK_EXT_pipeline_robustness,VK_SHADER_VERSION_1_4[]
     Similarly, if this property is ename:VK_FALSE, robustness must: not be
     enabled through the slink:VkPipelineRobustnessCreateInfo mechanism.
-endif::VK_EXT_pipeline_robustness,VK_COMPUTE_VERSION_1_4[]
+endif::VK_EXT_pipeline_robustness,VK_SHADER_VERSION_1_4[]
   * [[{anchor-prefix}limits-quadDivergentImplicitLod]]
     pname:quadDivergentImplicitLod is a boolean value indicating whether
     implicit LOD calculations for image operations have well-defined results
@@ -2743,9 +2743,9 @@ include::{chapters}/limits.adoc[tag=limits_desc]
 
 include::{generated}/validity/structs/VkPhysicalDeviceDescriptorIndexingProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 [open,refpage='VkPhysicalDeviceInlineUniformBlockProperties',desc='Structure describing inline uniform block properties that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceInlineUniformBlockProperties structure is defined
@@ -2762,8 +2762,8 @@ endif::VK_EXT_inline_uniform_block[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_inline_uniform_block-properties[]
   * [[{anchor-prefix}limits-maxInlineUniformBlockSize]]
     pname:maxInlineUniformBlockSize is the maximum size in bytes of an
@@ -2774,23 +2774,23 @@ ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
     stage in a pipeline layout.
     Descriptor bindings with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptor bindings in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * [[{anchor-prefix}limits-maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks]]
     pname:maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks
-ifndef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifndef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     equals pname:maxPerStageDescriptorInlineUniformBlocks and is reserved
     for future use.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     is similar to pname:maxPerStageDescriptorInlineUniformBlocks but counts
     descriptor bindings from descriptor sets created with or without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit
     set.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * [[{anchor-prefix}limits-maxDescriptorSetInlineUniformBlocks]]
     pname:maxDescriptorSetInlineUniformBlocks is the maximum number of
     inline uniform block bindings that can: be included in descriptor
@@ -2798,23 +2798,23 @@ endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     descriptor set numbers.
     Descriptor bindings with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK count against this limit.
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     Only descriptor bindings in descriptor set layouts created without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit set
     count against this limit.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * [[{anchor-prefix}limits-maxDescriptorSetUpdateAfterBindInlineUniformBlocks]]
     pname:maxDescriptorSetUpdateAfterBindInlineUniformBlocks
-ifndef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifndef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     equals pname:maxDescriptorSetInlineUniformBlocks and is reserved for
     future use.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     is similar to pname:maxDescriptorSetInlineUniformBlocks but counts
     descriptor bindings from descriptor sets created with or without the
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT bit
     set.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 // end::VK_EXT_inline_uniform_block-properties[]
 
 :refpage: VkPhysicalDeviceInlineUniformBlockProperties
@@ -2822,7 +2822,7 @@ include::{chapters}/limits.adoc[tag=limits_desc]
 
 include::{generated}/validity/structs/VkPhysicalDeviceInlineUniformBlockProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 
 ifdef::VK_EXT_conservative_rasterization[]
 [open,refpage='VkPhysicalDeviceConservativeRasterizationPropertiesEXT',desc='Structure describing conservative raster properties that can be supported by an implementation',type='structs']
@@ -3784,7 +3784,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceShaderSMBuiltinsProperties
 --
 endif::VK_NV_shader_sm_builtins[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
 [open,refpage='VkPhysicalDeviceTexelBufferAlignmentProperties',desc='Structure describing the texel buffer alignment requirements supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceTexelBufferAlignmentProperties structure is
@@ -3801,8 +3801,8 @@ endif::VK_EXT_texel_buffer_alignment[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_texel_buffer_alignment-properties[]
   * [[{anchor-prefix}limits-storageTexelBufferOffsetAlignmentBytes]]
     pname:storageTexelBufferOffsetAlignmentBytes is a byte alignment that is
@@ -3841,7 +3841,7 @@ format that supports use as a texel buffer.
 
 include::{generated}/validity/structs/VkPhysicalDeviceTexelBufferAlignmentProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_texel_buffer_alignment[]
 
 ifdef::VK_BASE_VERSION_1_2,VK_KHR_timeline_semaphore[]
 [open,refpage='VkPhysicalDeviceTimelineSemaphoreProperties',desc='Structure describing timeline semaphore properties that can be supported by an implementation',type='structs']
@@ -4609,12 +4609,12 @@ The descriptor size is equal to the maximum size of any descriptor type
 included in the pname:pDescriptorTypes list.
 endif::VK_EXT_mutable_descriptor_type,VK_VALVE_mutable_descriptor_type[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 As there is no way to request robust and non-robust descriptors separately,
 or specify robust/non-robust descriptors in the set layout, if the
 <<features-robustBufferAccess, pname:robustBufferAccess>> feature is enabled
 then robust descriptors are always used.
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 
 :refpage: VkPhysicalDeviceDescriptorBufferPropertiesEXT
 include::{chapters}/limits.adoc[tag=limits_desc]
@@ -4943,7 +4943,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceShaderModuleIdentifierProp
 
 endif::VK_EXT_shader_module_identifier[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 [open,refpage='VkPhysicalDevicePipelineRobustnessProperties',desc='Structure describing the default robustness behavior of a physical device',type='structs']
 --
 The sname:VkPhysicalDevicePipelineRobustnessProperties structure is defined
@@ -4960,8 +4960,8 @@ endif::VK_EXT_pipeline_robustness[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_EXT_pipeline_robustness-properties[]
   * pname:defaultRobustnessStorageBuffers describes the behavior of out of
     bounds accesses made to storage buffers when no robustness features are
@@ -4989,7 +4989,7 @@ include::{chapters}/limits.adoc[tag=limits_desc]
 
 include::{generated}/validity/structs/VkPhysicalDevicePipelineRobustnessProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 
 ifdef::VK_EXT_extended_dynamic_state3[]
 [open,refpage='VkPhysicalDeviceExtendedDynamicState3PropertiesEXT',desc='Structure describing capabilities of extended dynamic state',type='structs']
@@ -5295,7 +5295,7 @@ include::{generated}/api/structs/VkPhysicalDeviceClusterCullingShaderPropertiesH
     These three values represent the maximum local workgroup size in the X,
     Y, and Z dimensions, respectively.
     The x, y, and z sizes, as specified by the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
     execution mode or by the object decorated by the WorkgroupSize
     decoration in shader modules, must: be less than or equal to the
     corresponding limit.
@@ -6437,14 +6437,14 @@ endif::VK_GRAPHICS_VERSION_1_2[]
 ifdef::VK_EXT_discard_rectangles[]
 | code:uint32_t            | pname:maxDiscardRectangles                 | `apiext:VK_EXT_discard_rectangles`
 endif::VK_EXT_discard_rectangles[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 | basetype:VkBool32        | pname:filterMinmaxSingleComponentFormats   |
-ifdef::VK_COMPUTE_VERSION_1_2[`<<features-samplerFilterMinmax, pname:samplerFilterMinmax>>` ]
+ifdef::VK_SHADER_VERSION_1_2[`<<features-samplerFilterMinmax, pname:samplerFilterMinmax>>` ]
 ifdef::VK_EXT_sampler_filter_minmax[`apiext:VK_EXT_sampler_filter_minmax`]
 | basetype:VkBool32        | pname:filterMinmaxImageComponentMapping    |
-ifdef::VK_COMPUTE_VERSION_1_2[`<<features-samplerFilterMinmax, pname:samplerFilterMinmax>>` ]
+ifdef::VK_SHADER_VERSION_1_2[`<<features-samplerFilterMinmax, pname:samplerFilterMinmax>>` ]
 ifdef::VK_EXT_sampler_filter_minmax[`apiext:VK_EXT_sampler_filter_minmax`]
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 ifdef::VK_BASE_VERSION_1_3,VK_KHR_maintenance4[]
 | basetype:VkDeviceSize    | pname:maxBufferSize                        | `<<features-maintenance4, pname:maintenance4>>`
 endif::VK_BASE_VERSION_1_3,VK_KHR_maintenance4[]
@@ -6457,7 +6457,7 @@ ifdef::VK_EXT_conservative_rasterization[]
 | basetype:VkBool32        | pname:fullyCoveredFragmentShaderInputVariable     | `apiext:VK_EXT_conservative_rasterization`
 | basetype:VkBool32        | pname:conservativeRasterizationPostDepthCoverage  | `apiext:VK_EXT_conservative_rasterization`
 endif::VK_EXT_conservative_rasterization[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 | code:uint32_t     | pname:maxUpdateAfterBindDescriptorsInAllPools             | `<<features-descriptorIndexing, pname:descriptorIndexing>>`
 | basetype:VkBool32 | pname:shaderUniformBufferArrayNonUniformIndexingNative    | -
 | basetype:VkBool32 | pname:shaderSampledImageArrayNonUniformIndexingNative     | -
@@ -6479,17 +6479,17 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
 | code:uint32_t     | pname:maxDescriptorSetUpdateAfterBindSampledImages        | `<<features-descriptorIndexing, pname:descriptorIndexing>>`
 | code:uint32_t     | pname:maxDescriptorSetUpdateAfterBindStorageImages        | `<<features-descriptorIndexing, pname:descriptorIndexing>>`
 | code:uint32_t     | pname:maxDescriptorSetUpdateAfterBindInputAttachments     | `<<features-descriptorIndexing, pname:descriptorIndexing>>`
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 | code:uint32_t     | pname:maxInlineUniformBlockSize                               |`<<features-inlineUniformBlock, pname:inlineUniformBlock>>`
 | code:uint32_t     | pname:maxPerStageDescriptorInlineUniformBlocks                |`<<features-inlineUniformBlock, pname:inlineUniformBlock>>`
 | code:uint32_t     | pname:maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks |`<<features-inlineUniformBlock, pname:inlineUniformBlock>>`
 | code:uint32_t     | pname:maxDescriptorSetInlineUniformBlocks                     |`<<features-inlineUniformBlock, pname:inlineUniformBlock>>`
 | code:uint32_t     | pname:maxDescriptorSetUpdateAfterBindInlineUniformBlocks      |`<<features-inlineUniformBlock, pname:inlineUniformBlock>>`
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
-ifdef::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3[]
 | code:uint32_t     | pname:maxInlineUniformTotalSize                               |`<<features-inlineUniformBlock, pname:inlineUniformBlock>>`
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_vertex_attribute_divisor,VK_EXT_vertex_attribute_divisor[]
 | code:uint32_t            | pname:maxVertexAttribDivisor               | Vulkan 1.4, apiext:VK_KHR_vertex_attribute_divisor, apiext:VK_EXT_vertex_attribute_divisor
 endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_vertex_attribute_divisor,VK_EXT_vertex_attribute_divisor[]
@@ -6785,9 +6785,9 @@ ifdef::VK_NV_cooperative_matrix2[]
 | code:uint32_t                 | pname:cooperativeMatrixFlexibleDimensionsMaxDimension             | `<<features-cooperativeMatrixFlexibleDimensions, pname:cooperativeMatrixFlexibleDimensions>>`
 | code:uint32_t                 | pname:cooperativeMatrixWorkgroupScopeReservedSharedMemory         | `<<features-cooperativeMatrixWorkgroupScope, pname:cooperativeMatrixWorkgroupScope>>`
 endif::VK_NV_cooperative_matrix2[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_shader_float_controls[]
 | basetype:VkBool32             | pname:shaderSignedZeroInfNanPreserveFloat16                       | `<<features-shaderFloat16, pname:shaderFloat16>>`
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_shader_float_controls[]
 ifdef::VK_NV_cooperative_vector[]
 | basetype:VkBool32             | pname:cooperativeVectorTrainingFloat16Accumulation                | -
 | basetype:VkBool32             | pname:cooperativeVectorTrainingFloat32Accumulation                | -
@@ -6977,7 +6977,7 @@ endif::VK_KHR_portability_subset[]
                                                    256 ({limit2022}, {limit1_4})           | min
 | pname:maxComputeWorkGroupSize              | - | (128,128,64) ({core}) +
                                                    (256,256,64) ({limit2022}, {limit1_4})  | min
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 | pname:subgroupSize                         | - | 1/4 ({core}) +
                                                    4 ({limit2022})                         | min
 | pname:subgroupSupportedStages              | - | ename:VK_SHADER_STAGE_COMPUTE_BIT ({core}) +
@@ -6993,8 +6993,8 @@ ifdef::VK_COMPUTE_VERSION_1_1[]
                                                    ename:VK_SUBGROUP_FEATURE_SHUFFLE_RELATIVE_BIT \| +
                                                    ename:VK_SUBGROUP_FEATURE_QUAD_BIT ({limit2022})
                                                            | bitfield
-endif::VK_COMPUTE_VERSION_1_1[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
+endif::VK_SHADER_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_shader_float_controls[]
 | pname:shaderSignedZeroInfNanPreserveFloat16 | - | - ({core}) +
                                                     ename:VK_TRUE ({limit2022}, {limit1_4}) | Boolean
 | pname:shaderSignedZeroInfNanPreserveFloat32 | - | - ({core}) +
@@ -7003,11 +7003,11 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
                                                     ename:VK_TRUE ({limit2024}) | Boolean
 | pname:shaderRoundingModeRTEFloat32          | - | ename:VK_FALSE ({core}) +
                                                     ename:VK_TRUE ({limit2024}) | Boolean
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float_controls[]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_shader_float_controls[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 | pname:maxSubgroupSize                      | - | - ({core}) +
                                                    4 ({limit2022})              | min
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 | pname:subPixelPrecisionBits                | - | 4 +
                                                    8 ({limit2026}) | min
 | pname:subTexelPrecisionBits                | - | 4 ({core}) +
@@ -7083,9 +7083,9 @@ endif::VK_GRAPHICS_VERSION_1_2[]
 | pname:optimalBufferCopyOffsetAlignment     | - | -   | recommendation
 | pname:optimalBufferCopyRowPitchAlignment   | - | -   | recommendation
 | pname:nonCoherentAtomSize                  | - | 256 | max
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 | pname:maxPushDescriptors                   | - | 32  | min
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 ifdef::VK_GRAPHICS_VERSION_1_1,VK_KHR_multiview[]
 | pname:maxMultiviewViewCount                | - |  6  | min
 | pname:maxMultiviewInstanceIndex            | - |  2^27^-1  | min
@@ -7109,10 +7109,10 @@ endif::VK_EXT_external_memory_host[]
 ifdef::VK_NVX_multiview_per_view_attributes[]
 | pname:perViewPositionAllComponents         | - | -   | implementation-dependent
 endif::VK_NVX_multiview_per_view_attributes[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 | pname:filterMinmaxSingleComponentFormats   | - | -   | implementation-dependent
 | pname:filterMinmaxImageComponentMapping    | - | -   | implementation-dependent
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 ifdef::VK_EXT_blend_operation_advanced[]
 | pname:advancedBlendMaxColorAttachments        | - | 1   | min
 | pname:advancedBlendIndependentBlend           | - | ename:VK_FALSE| implementation-dependent
@@ -7139,7 +7139,7 @@ ifdef::VK_EXT_conservative_rasterization[]
 | pname:fullyCoveredFragmentShaderInputVariable     | - | ename:VK_FALSE | implementation-dependent
 | pname:conservativeRasterizationPostDepthCoverage  | - | ename:VK_FALSE | implementation-dependent
 endif::VK_EXT_conservative_rasterization[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 | pname:maxUpdateAfterBindDescriptorsInAllPools             | - |500000| min
 | pname:shaderUniformBufferArrayNonUniformIndexingNative    | - | ename:VK_FALSE| implementation-dependent
 | pname:shaderSampledImageArrayNonUniformIndexingNative     | - | ename:VK_FALSE| implementation-dependent
@@ -7167,17 +7167,17 @@ endif::VK_KHR_maintenance7[]
 | pname:maxDescriptorSetUpdateAfterBindSampledImages        | - |500000 ^9^ | min
 | pname:maxDescriptorSetUpdateAfterBindStorageImages        | - |500000 ^9^ | min
 | pname:maxDescriptorSetUpdateAfterBindInputAttachments     | - |4 ^14^ | min
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 | pname:maxInlineUniformBlockSize                               | - | 256   | min
 | pname:maxPerStageDescriptorInlineUniformBlocks                | - | 4     | min
 | pname:maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks | - | 4 ^9^ | min
 | pname:maxDescriptorSetInlineUniformBlocks                     | - | 4     | min
 | pname:maxDescriptorSetUpdateAfterBindInlineUniformBlocks      | - | 4 ^9^ | min
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
-ifdef::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3[]
 | pname:maxInlineUniformTotalSize                               | - | 256   | min
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_vertex_attribute_divisor,VK_EXT_vertex_attribute_divisor[]
 | pname:maxVertexAttribDivisor               | - | 2^16^-1   | min
 endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_vertex_attribute_divisor,VK_EXT_vertex_attribute_divisor[]
@@ -7639,13 +7639,13 @@ It may: not be possible to reach this limit in every stage.
     If all shader stages are supported, _n_ = 6 (vertex, tessellation
     control, tessellation evaluation, geometry, fragment, compute).
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 9::
     This ptext:UpdateAfterBind descriptor limit must: be greater than or
     equal to the corresponding ptext:non-UpdateAfterBind limit if the
     corresponding ptext:UpdateAfterBind feature is supported.
     Otherwise it can: be zero.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 ifdef::VK_KHR_portability_subset[]
 10::
@@ -7673,7 +7673,7 @@ ifdef::VK_EXT_descriptor_buffer[]
      pname:accelerationStructureDescriptorSize.
 endif::VK_EXT_descriptor_buffer[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 13::
     This ptext:UpdateAfterBind descriptor limit exists and is defined to
     have a non-zero supported limit for historical reasons.
@@ -7693,7 +7693,7 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     ename:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT and
     may: be zero to indicate that only the corresponding
     ptext:non-UpdateAfterBind limit applies.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 --
 
 

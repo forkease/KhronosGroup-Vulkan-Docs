@@ -35,7 +35,7 @@ of the descriptors for this layout in memory, when placed according to the
 layout's offsets as obtained by
 flink:vkGetDescriptorSetLayoutBindingOffsetEXT.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 If any pname:binding in pname:layout is
 ename:VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT, the returned size
 includes space for the maximum pname:descriptorCount descriptors as declared
@@ -52,18 +52,18 @@ the size of the relevant descriptor as obtained from
 slink:VkPhysicalDeviceDescriptorBufferPropertiesEXT, and
 [eq]#variableDescriptorCount# is the equivalent of
 slink:VkDescriptorSetVariableDescriptorCountAllocateInfo::pname:pDescriptorCounts.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 For ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK,
 [eq]#variableDescriptorCount# is the size in bytes for the inline uniform
 block, and [eq]#descriptorSize# is 1.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 
 If
 slink:VkPhysicalDeviceDescriptorBufferPropertiesEXT::pname:combinedImageSamplerDescriptorSingleArray
 is ename:VK_FALSE and the variable descriptor type is
 ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
 [eq]#variableDescriptorCount# is always considered to be the upper bound.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 .Valid Usage
 ****
@@ -127,11 +127,11 @@ for samplers and
 slink:VkPhysicalDeviceDescriptorBufferPropertiesEXT::pname:maxResourceDescriptorBufferRange
 for resources.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 If any pname:binding in pname:layout is
 ename:VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT, that
 pname:binding must: have the largest offset of any pname:binding.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 ifdef::VK_EXT_mutable_descriptor_type,VK_VALVE_mutable_descriptor_type[]
 A descriptor pname:binding with type ename:VK_DESCRIPTOR_TYPE_MUTABLE_EXT
@@ -211,13 +211,13 @@ underlying slink:VkBuffer is referenced instead.
     The <<features-descriptorBuffer, pname:descriptorBuffer>> feature must:
     be enabled
   * [[VUID-vkGetDescriptorEXT-dataSize-08125]]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     If pname:pDescriptorInfo->type is not
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER or
     pname:pDescriptorInfo->data.pCombinedImageSampler has an pname:imageView
     member that was not created with a sname:VkSamplerYcbcrConversionInfo
     structure in its pname:pNext chain,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     pname:dataSize must: equal the size of a descriptor of type
     slink:VkDescriptorGetInfoEXT::pname:type determined by the value in
     slink:VkPhysicalDeviceDescriptorBufferPropertiesEXT
@@ -228,7 +228,7 @@ ifdef::VK_EXT_fragment_density_map[]
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER whose slink:VkSampler
     was created with ename:VK_SAMPLER_CREATE_SUBSAMPLED_BIT_EXT set
 endif::VK_EXT_fragment_density_map[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
   * [[VUID-vkGetDescriptorEXT-descriptorType-09469]]
     If pname:pDescriptorInfo->type is
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER and
@@ -236,19 +236,19 @@ ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     member that was created with a sname:VkSamplerYcbcrConversionInfo
     structure
 ifdef::VK_ANDROID_external_memory_android_hardware_buffer[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
     without an
     <<memory-external-android-hardware-buffer-external-formats,Android
     external format>>
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 endif::VK_ANDROID_external_memory_android_hardware_buffer[]
     in its pname:pNext chain, pname:dataSize must: equal the size of
     slink:VkPhysicalDeviceDescriptorBufferPropertiesEXT::pname:combinedImageSamplerDescriptorSize
     times
     slink:VkSamplerYcbcrConversionImageFormatProperties::pname:combinedImageSamplerDescriptorCount
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 ifdef::VK_ANDROID_external_memory_android_hardware_buffer[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
   * [[VUID-vkGetDescriptorEXT-pDescriptorInfo-12521]]
     If pname:pDescriptorInfo->type is
     ename:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER and
@@ -261,7 +261,7 @@ ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
     slink:VkPhysicalDeviceDescriptorBufferPropertiesEXT::pname:combinedImageSamplerDescriptorSize
     times
     slink:VkPhysicalDeviceMaintenance6Properties::pname:maxCombinedImageSamplerDescriptorCount
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 endif::VK_ANDROID_external_memory_android_hardware_buffer[]
   * [[VUID-vkGetDescriptorEXT-pDescriptorInfo-09507]]
     If pname:pDescriptorInfo->type is
@@ -812,11 +812,11 @@ include::{generated}/api/structs/VkDescriptorBufferBindingInfoEXT.adoc[]
     ename:VK_BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT are
     ignored.
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5,VK_KHR_extended_flags[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5,VK_KHR_extended_flags[]
 If the pname:pNext chain includes a slink:VkBufferUsageFlags2CreateInfo
 structure, slink:VkBufferUsageFlags2CreateInfo::pname:usage from that
 structure is used instead of pname:usage from this structure.
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5,VK_KHR_extended_flags[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5,VK_KHR_extended_flags[]
 
 .Valid Usage
 ****
@@ -848,7 +848,7 @@ include::{chapters}/commonvalidity/buffer_usage_flags_common.adoc[]
     must: be a device address allocated to the application from a buffer
     created with the
     ename:VK_BUFFER_USAGE_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT usage flag set
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
   * [[VUID-VkDescriptorBufferBindingInfoEXT-usage-08124]]
     If pname:usage includes
     ename:VK_BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT,
@@ -856,7 +856,7 @@ ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
     from a buffer created with the
     ename:VK_BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT usage
     flag set
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 ****
 
 include::{generated}/validity/structs/VkDescriptorBufferBindingInfoEXT.adoc[]
@@ -937,21 +937,21 @@ Descriptors bound with this call do not need to be valid if they are not
 dynamically accessed by shaders.
 
 Implementations may: read descriptor data for any statically accessed
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 descriptor if the pname:binding in pname:layout is not declared with the
 ename:VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT flag.
 If the pname:binding in pname:layout is declared with
 ename:VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT, implementations
 must: not read descriptor data that is not dynamically accessed.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifndef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifndef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 descriptor.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 Applications must: ensure that any descriptor which the implementation may:
 read must: be in-bounds of the underlying descriptor buffer binding.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 [NOTE]
 ====
 Applications can freely decide how large a variable descriptor buffer
@@ -960,7 +960,7 @@ statically.
 The intention of these rules is to allow implementations to speculatively
 prefetch descriptor payloads where feasible.
 ====
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 Dynamically accessing a resource through descriptor data from an unbound
 region of a <<sparsememory-partially-resident-buffers, sparse
@@ -976,7 +976,7 @@ Explicit synchronization for descriptors is only required when descriptors
 are updated on the device.
 ====
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 [NOTE]
 ====
 The requirements above imply that all descriptor bindings have been defined
@@ -985,7 +985,7 @@ ename:VK_DESCRIPTOR_BINDING_UPDATE_UNUSED_WHILE_PENDING_BIT and
 ename:VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT, but enabling those features
 is not required to get this behavior.
 ====
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 .Valid Usage
 ****
@@ -1002,7 +1002,7 @@ include::{chapters}/commonvalidity/set_descriptor_buffer_offsets_common.adoc[]
 include::{generated}/validity/protos/vkCmdSetDescriptorBufferOffsetsEXT.adoc[]
 --
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 [open,refpage='vkCmdSetDescriptorBufferOffsets2EXT',desc='Setting descriptor buffer offsets in a command buffer',type='protos']
 --
 :refpage: vkCmdSetDescriptorBufferOffsets2EXT
@@ -1079,7 +1079,7 @@ include::{chapters}/commonvalidity/dynamic_pipeline_layout_common.adoc[]
 
 include::{generated}/validity/structs/VkSetDescriptorBufferOffsetsInfoEXT.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 
 [open,refpage='vkCmdBindDescriptorBufferEmbeddedSamplersEXT',desc='Setting embedded immutable samplers offsets in a command buffer',type='protos']
 --
@@ -1124,7 +1124,7 @@ include::{chapters}/commonvalidity/bind_descriptor_buffer_embedded_samplers_comm
 include::{generated}/validity/protos/vkCmdBindDescriptorBufferEmbeddedSamplersEXT.adoc[]
 --
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 [open,refpage='vkCmdBindDescriptorBufferEmbeddedSamplers2EXT',desc='Setting embedded immutable samplers offsets in a command buffer',type='protos']
 --
 :refpage: vkCmdBindDescriptorBufferEmbeddedSamplers2EXT
@@ -1195,7 +1195,7 @@ include::{chapters}/commonvalidity/dynamic_pipeline_layout_common.adoc[]
 
 include::{generated}/validity/structs/VkBindDescriptorBufferEmbeddedSamplersInfoEXT.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 
 
 [[descriptorbuffers-updates]]

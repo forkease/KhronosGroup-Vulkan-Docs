@@ -26,14 +26,14 @@ them to the API.
 Details of the shader interface mapping are described in the
 <<interfaces-resources, Shader Resource Interface>> section.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 [NOTE]
 ====
 Shaders can also access buffers without going through descriptors by using
 <<descriptors-physical-storage-buffer,Physical Storage Buffer Access>> to
 access them through 64-bit addresses.
 ====
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 
 
 [[descriptors-types]]
@@ -76,10 +76,10 @@ include::{generated}/api/enums/VkDescriptorType.adoc[]
     <<descriptors-storagebufferdynamic, dynamic storage buffer descriptor>>.
   * ename:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT specifies an
     <<descriptors-inputattachment, input attachment descriptor>>.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
   * ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK specifies an
     <<descriptors-inlineuniformblock, inline uniform block>>.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 ifdef::VK_KHR_acceleration_structure[]
   * ename:VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR specifies an
     <<descriptors-accelerationstructure, acceleration structure
@@ -252,7 +252,7 @@ an <<resources-images,image resource>>, combining both a
 <<descriptors-sampler,sampler>> and <<descriptors-sampledimage, sampled
 image>> descriptor into a single descriptor.
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 If the descriptor refers to a sampler that performs
 ifndef::VK_EXT_fragment_density_map[]
 <<samplers-YCbCr-conversion,{YCbCr} conversion>>,
@@ -263,8 +263,8 @@ ifdef::VK_EXT_fragment_density_map[]
 endif::VK_EXT_fragment_density_map[]
 the sampler must: only be used to sample the image in the same descriptor.
 Otherwise, the
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
-ifndef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifndef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 ifndef::VK_EXT_fragment_density_map[]
 The
 endif::VK_EXT_fragment_density_map[]
@@ -274,7 +274,7 @@ If the descriptor refers to a sampler that samples a
 used to sample the image in the same descriptor.
 Otherwise, the
 endif::VK_EXT_fragment_density_map[]
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 sampler and image in this type of descriptor can: be used freely with any
 other samplers and images.
 
@@ -428,7 +428,7 @@ The base offset calculated by slink:VkDescriptorBufferInfo when initially
 descriptor set.
 
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 [[descriptors-inlineuniformblock]]
 === Inline Uniform Block
 
@@ -458,7 +458,7 @@ Inline uniform block descriptors cannot: be aggregated into arrays.
 Instead, the array size specified for an inline uniform block descriptor
 binding specifies the binding's capacity in bytes.
 
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 
 
 ifdef::VK_QCOM_image_processing[]
@@ -706,16 +706,16 @@ endif::VK_ARM_data_graph[]
 endif::VK_ARM_tensors[]
 
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 [[descriptors-physical-storage-buffer]]
 == Physical Storage Buffer Access
 
 <<resources-buffer-device-addresses, Buffer device addresses>> can: also be
 used to access buffer memory in a shader, using the
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_buffer_device_address[]
 `SPV_KHR_physical_storage_buffer` extension
 ifdef::VK_EXT_buffer_device_address[or the equivalent]
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_buffer_device_address[]
 ifdef::VK_EXT_buffer_device_address[]
 `SPV_EXT_physical_storage_buffer` extension
 endif::VK_EXT_buffer_device_address[]
@@ -726,4 +726,4 @@ read/write to this buffer.
 All loads, stores, and atomics in a shader through
 code:PhysicalStorageBuffer pointers must: access addresses in the address
 range of some buffer.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]

@@ -131,13 +131,13 @@ adjacent to each other for that descriptor, equal to
 slink:VkSamplerYcbcrConversionImageFormatProperties::pname:combinedImageSamplerDescriptorCount
 for the image
 ifdef::VK_ANDROID_external_memory_android_hardware_buffer[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 or equal to
 slink:VkPhysicalDeviceMaintenance6Properties::pname:maxCombinedImageSamplerDescriptorCount
 for an image with an
 <<memory-external-android-hardware-buffer-external-formats,Android external
 format>>
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 endif::VK_ANDROID_external_memory_android_hardware_buffer[]
 .
 
@@ -220,11 +220,11 @@ endif::VK_ARM_tensors[]
     slink:VkImageViewCreateInfo structure with a
     slink:VkSamplerYcbcrConversionInfo structure
 ifdef::VK_ANDROID_external_memory_android_hardware_buffer[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
     without an
     <<memory-external-android-hardware-buffer-external-formats,Android
     external format>>
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 endif::VK_ANDROID_external_memory_android_hardware_buffer[]
     in its pname:pNext chain, the corresponding element of
     pname:pDescriptors must: have a pname:size member that is greater than
@@ -235,7 +235,7 @@ endif::VK_ANDROID_external_memory_android_hardware_buffer[]
     as queried from slink:VkPhysicalDeviceImageFormatInfo2 with image format
     info equivalent to the image view the descriptor is being created for
 ifdef::VK_ANDROID_external_memory_android_hardware_buffer[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
   * [[VUID-vkWriteResourceDescriptorsEXT-pResources-12522]]
     If any element of pname:pResources specifies a
     slink:VkImageViewCreateInfo structure with a
@@ -247,7 +247,7 @@ ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
     flink:vkGetPhysicalDeviceDescriptorSizeEXT with a pname:descriptorType
     equal to pname:type and
     slink:VkPhysicalDeviceMaintenance6Properties::pname:maxCombinedImageSamplerDescriptorCount
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 endif::VK_ANDROID_external_memory_android_hardware_buffer[]
 ifdef::VK_EXT_fragment_density_map[]
   * [[VUID-vkWriteResourceDescriptorsEXT-pResources-11209]]
@@ -678,12 +678,12 @@ include::{generated}/api/structs/VkImageDescriptorInfoEXT.adoc[]
 
 .Valid Usage
 ****
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_maintenance1[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_maintenance1[]
   * [[VUID-VkImageDescriptorInfoEXT-pView-11426]]
     pname:pView->viewType must: not be ename:VK_IMAGE_VIEW_TYPE_2D_ARRAY if
     pname:pView->image was created with an pname:imageType of
     ename:VK_IMAGE_TYPE_3D
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_maintenance1[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_maintenance1[]
 ifdef::VK_EXT_image_2d_view_of_3d[]
   * [[VUID-VkImageDescriptorInfoEXT-pView-11427]]
     If pname:pView->viewType is ename:VK_IMAGE_VIEW_TYPE_2D and
@@ -760,27 +760,27 @@ ifdef::VK_EXT_descriptor_buffer[]
 and descriptor buffer
 endif::VK_EXT_descriptor_buffer[]
 state set by
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 flink:vkCmdBindDescriptorSets2,
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 flink:vkCmdPushDescriptorSet2,
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_descriptor_update_template[]
 flink:vkCmdPushDescriptorSetWithTemplate2,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_descriptor_update_template[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 ifdef::VK_EXT_descriptor_buffer[]
 flink:vkCmdSetDescriptorBufferOffsets2EXT,
 flink:vkCmdBindDescriptorBufferEmbeddedSamplers2EXT,
 endif::VK_EXT_descriptor_buffer[]
 flink:vkCmdPushConstants2,
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance6[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance6[]
 flink:vkCmdBindDescriptorSets,
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 flink:vkCmdPushDescriptorSet,
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_descriptor_update_template[]
 flink:vkCmdPushDescriptorSetWithTemplate,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_push_descriptor[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_descriptor_update_template[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_push_descriptor[]
 ifdef::VK_EXT_descriptor_buffer[]
 flink:vkCmdBindDescriptorBuffersEXT,
 flink:vkCmdSetDescriptorBufferOffsetsEXT,

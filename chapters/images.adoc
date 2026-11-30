@@ -87,7 +87,7 @@ creation>>, and are adjusted when accessing an image through an
 <<resources-image-views, image view>>.
 
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 [[images-coordinate-validation]]
 == Image Coordinate Validation
 
@@ -326,4 +326,4 @@ endif::VK_QCOM_image_processing[]
 Sampling operations can: also be performed on images, typically in
 conjunction with a <<samplers,sampler>>, as defined in the
 <<textures,Sampling>> chapter.
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]

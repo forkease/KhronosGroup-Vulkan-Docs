@@ -18,12 +18,12 @@ ifdef::VK_NV_device_generated_commands[]
     pname:flags must: not include
     ename:VK_PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV
 endif::VK_NV_device_generated_commands[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
   * [[VUID-{refpage}-flags-12341]]
     pname:flags must: not include
     ename:VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT nor
     ename:VK_PIPELINE_CREATE_PROTECTED_ACCESS_ONLY_BIT
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
 ifdef::VK_EXT_graphics_pipeline_library[]
   * [[VUID-{refpage}-layout-12402]]
     If pname:layout is not dlink:VK_NULL_HANDLE, it must: not have been

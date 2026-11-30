@@ -380,7 +380,7 @@ ifdef::VK_KHR_opacity_micromap[]
     <<features-micromap,sname:VkPhysicalDeviceOpacityMicromapFeaturesKHR::pname:micromap>>
     feature must: be enabled
 endif::VK_KHR_opacity_micromap[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_1,VK_EXT_subgroup_size_control[]
   * [[VUID-VkShaderCreateInfoEXT-flags-09404]]
     If pname:flags includes
     ename:VK_SHADER_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT_EXT, the
@@ -412,18 +412,18 @@ ifdef::VK_NV_mesh_shader,VK_EXT_mesh_shader[]
     ename:VK_SHADER_STAGE_TASK_BIT_EXT, or
 endif::VK_NV_mesh_shader,VK_EXT_mesh_shader[]
     ename:VK_SHADER_STAGE_COMPUTE_BIT
-endif::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+endif::VK_SHADER_VERSION_1_1,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
   * [[VUID-VkShaderCreateInfoEXT-flags-08485]]
     If pname:stage is not ename:VK_SHADER_STAGE_COMPUTE_BIT, pname:flags
     must: not include ename:VK_SHADER_CREATE_DISPATCH_BASE_BIT_EXT
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
 ifdef::VK_NV_mesh_shader,VK_EXT_mesh_shader[]
   * [[VUID-VkShaderCreateInfoEXT-flags-08414]]
     If pname:stage is not ename:VK_SHADER_STAGE_MESH_BIT_EXT, pname:flags
     must: not include ename:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT
 endif::VK_NV_mesh_shader,VK_EXT_mesh_shader[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_1,VK_EXT_subgroup_size_control[]
   * [[VUID-VkShaderCreateInfoEXT-flags-08416]]
     If pname:flags includes both
     ename:VK_SHADER_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT_EXT and
@@ -438,7 +438,7 @@ ifdef::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
     the pname:pNext chain, the local workgroup size in the X dimension of
     the shader must: be a multiple of
     <<limits-subgroupSize,pname:subgroupSize>>
-endif::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_1,VK_EXT_subgroup_size_control[]
   * [[VUID-VkShaderCreateInfoEXT-stage-08418]]
     pname:stage must: not be ename:VK_SHADER_STAGE_ALL_GRAPHICS or
     ename:VK_SHADER_STAGE_ALL
@@ -654,7 +654,7 @@ ifdef::VK_EXT_descriptor_heap[]
     it must: not include ename:VK_SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR
 endif::VK_EXT_descriptor_heap[]
 endif::VK_KHR_maintenance11[]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
   * [[VUID-VkShaderCreateInfoEXT-codeType-10386]]
     If pname:codeType is ename:VK_SHADER_CODE_TYPE_SPIRV_EXT,
 ifdef::VK_EXT_descriptor_heap[]
@@ -664,7 +664,7 @@ endif::VK_EXT_descriptor_heap[]
     and a <<interfaces-resources,resource variable>> is declared in a shader
     as an array of descriptors, then the descriptor type of that variable
     must: not be ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 ifdef::VK_EXT_shader_64bit_indexing[]
   * [[VUID-VkShaderCreateInfoEXT-flags-11758]]
     If the <<features-shader64BitIndexing, shader64BitIndexing>> feature is
@@ -728,7 +728,7 @@ include::{generated}/api/enums/VkShaderCreateFlagBitsEXT.adoc[]
     linked to all other shaders created in the same flink:vkCreateShadersEXT
     call whose slink:VkShaderCreateInfoEXT structures' pname:flags include
     ename:VK_SHADER_CREATE_LINK_STAGE_BIT_EXT.
-ifdef::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_1,VK_EXT_subgroup_size_control[]
   * ename:VK_SHADER_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT_EXT specifies
     that the <<interfaces-builtin-variables-sgs, code:SubgroupSize>> may:
     vary in a
@@ -738,17 +738,17 @@ ifdef::VK_NV_mesh_shader,VK_EXT_mesh_shader[task, mesh, or]
     subgroup sizes must: be launched with all invocations active in a
 ifdef::VK_NV_mesh_shader,VK_EXT_mesh_shader[task, mesh, or]
     compute shader.
-endif::VK_COMPUTE_VERSION_1_1,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_1,VK_EXT_subgroup_size_control[]
 ifdef::VK_EXT_mesh_shader,VK_NV_mesh_shader[]
   * ename:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT specifies that a mesh
     shader must: only be used without a task shader.
     Otherwise, the mesh shader must: only be used with a task shader.
 endif::VK_EXT_mesh_shader,VK_NV_mesh_shader[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
   * ename:VK_SHADER_CREATE_DISPATCH_BASE_BIT_EXT specifies that a compute
     shader can: be used with flink:vkCmdDispatchBase with a non-zero base
     workgroup.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
 ifdef::VK_KHR_fragment_shading_rate[]
   * ename:VK_SHADER_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_EXT
     specifies that a fragment shader can: be used with a fragment shading
@@ -1535,25 +1535,25 @@ Pipelines>>
 ifdef::VK_GRAPHICS_VERSION_1_0[and <<pipelines-graphics,Graphics Pipelines>>]
 .
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5,VK_EXT_graphics_pipeline_libraries[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5,VK_EXT_graphics_pipeline_libraries[]
 [NOTE]
 ====
 If
 ifdef::VK_EXT_graphics_pipeline_libraries[]
 the <<features-graphicsPipelineLibrary, pname:graphicsPipelineLibrary>>
 feature
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5[or]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5[or]
 endif::VK_EXT_graphics_pipeline_libraries[]
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5[]
 the <<features-maintenance5,pname:maintenance5>> feature
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5[]
 is enabled, shader module creation can be omitted entirely.
 Instead, applications should provide the slink:VkShaderModuleCreateInfo
 structure directly in to pipeline creation by chaining it to
 slink:VkPipelineShaderStageCreateInfo.
 This avoids the overhead of creating and managing an additional object.
 ====
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_maintenance5,VK_EXT_graphics_pipeline_libraries[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_maintenance5,VK_EXT_graphics_pipeline_libraries[]
 
 .Valid Usage
 ****
@@ -1931,7 +1931,7 @@ code:OpTerminateInvocation or code:OpDemoteToHelperInvocation rather than
 code:OpKill wherever possible.
 ====
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 
 [[shaders-varying-subgroup-size]]
 === Varying Subgroup Size
@@ -1958,9 +1958,9 @@ single command.
 
 Varying subgroups are allowed if any of the following conditions are true:
 
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
   * The shader was created from SPIR-V with version number of 1.6 or higher.
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 ifdef::VK_EXT_shader_object[]
   * The shader was created with flink:vkCreateShadersEXT and the
     ename:VK_SHADER_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT_EXT flag was set.
@@ -1982,9 +1982,9 @@ Full subgroups are required: when the code:X dimension of the workgroup size
 is a multiple of the reported value of <<interfaces-builtin-variables-sgs,
 the code:SubgroupSize built-in>>, and one of the following is true:
 
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
   * The shader was created from SPIR-V with version number of 1.6 or higher.
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 ifdef::VK_EXT_shader_object[]
   * The shader was created with flink:vkCreateShadersEXT and the
     ename:VK_SHADER_CREATE_REQUIRE_FULL_SUBGROUPS_BIT_EXT flag was set.
@@ -2004,7 +2004,7 @@ the supported sizes, making this a dynamic condition.
 also ensure this is statically known.
 ====
 
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
 [NOTE]
 ====
 Many algorithms cannot easily be implemented without
@@ -2015,7 +2015,7 @@ The behavior of this built-in without that guarantee is considered legacy,
 and implementations are encouraged to implement the tighter behavior
 unconditionally.
 ====
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 
 
 [[shaders-required-subgroup-size]]
@@ -2040,7 +2040,7 @@ When specified, the value of <<interfaces-builtin-variables-sgs,
 code:SubgroupSize>> must: match the required value for all invocations of
 the shader.
 
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 
 [[shaders-execution-memory-access-bounds]]
 == Shader Out-of-Bounds Memory Access
@@ -2101,11 +2101,11 @@ buffer access example in the prior note.
 === Robust Buffer Access
 
 Robust buffer access can: be enabled by
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 specifying ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS
 in slink:VkPipelineRobustnessCreateInfo, or specifying
 ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_DEVICE_DEFAULT and enabling
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 the <<features-robustBufferAccess,pname:robustBufferAccess>> feature.
 
 When robust buffer access is enabled, access to a buffer via a descriptor is
@@ -2175,10 +2175,10 @@ of the checked range will return one of the following values:
   * The value of the last store to the same out-of-bounds location in the
     same shader invocation.
   ** Using
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
     the code:Volatile/code:VolatileTexel memory/image operand, the
     code:Volatile memory semantic, or
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
     the code:Volatile decoration to load the value will prevent prior stored
     values from being returned.
 
@@ -2237,12 +2237,12 @@ ifdef::VK_KHR_robustness2,VK_EXT_robustness2[]
 === Robust Buffer Access 2
 
 Robust buffer access 2 can: be enabled by
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 specifying
 ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS_2 in
 slink:VkPipelineRobustnessCreateInfo, or specifying
 ename:VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_DEVICE_DEFAULT and enabling
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 the <<features-robustBufferAccess,pname:robustBufferAccess2>> feature.
 
 When robust buffer access 2 is enabled, access to a buffer via a descriptor
@@ -2292,10 +2292,10 @@ Reads from a uniform or storage buffer outside of the checked range will
 return zero values.
 If a value was previously written to the same out of bounds location in the
 same shader invocation, that value may: be returned instead; using
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:Volatile/code:VolatileTexel memory/image operand, the code:Volatile
 memory semantic, or
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:Volatile decoration to load the value will prevent prior stored
 values from being returned.
 
@@ -2305,10 +2305,10 @@ substitution>> will still be applied based on the buffer view's format, with
 the resulting value returned to the shader.
 If a value was previously written to the same out of bounds location in the
 same shader invocation, that value may: be returned instead; using
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:Volatile/code:VolatileTexel memory/image operand, the code:Volatile
 memory semantic, or
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:Volatile decoration to load the value will prevent prior stored
 values from being returned.
 
@@ -2350,16 +2350,16 @@ coordinates exceeding the dimensions specified for the descriptor are
 accessed, as described in the <<textures-wrapping-operation>> section.
 
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_image_robustness[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_image_robustness[]
 [[shaders-robust-image-access]]
 === Robust Image Access
 
 Robust image access can: be enabled by
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 specifying ename:VK_PIPELINE_ROBUSTNESS_IMAGE_BEHAVIOR_ROBUST_IMAGE_ACCESS
 in slink:VkPipelineRobustnessCreateInfo, or specifying
 ename:VK_PIPELINE_ROBUSTNESS_IMAGE_BEHAVIOR_DEVICE_DEFAULT and enabling
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 the <<features-robustImageAccess,pname:robustImageAccess>> feature.
 
 If robust image access is enabled, accesses to image descriptors are bounds
@@ -2375,33 +2375,33 @@ B, or A components>> based on the format.
 
 If a value was previously written to the same out of bounds location in the
 same shader invocation, that value may: be returned instead; using
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:VolatileTexel image operand, the code:Volatile memory semantic, or
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:Volatile decoration to load the value will prevent prior stored
 values from being returned.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_image_robustness[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_image_robustness[]
 
 
 ifdef::VK_KHR_robustness2,VK_EXT_robustness2[]
 [[shaders-robust-image-access2]]
 === Robust Image Access 2
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_image_robustness[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_image_robustness[]
 [NOTE]
 ====
 This is largely identical to <<shaders-robust-image-access>>; the only
 difference being that the alpha channel must be replaced with 1, rather than
 1 or 0, for out of bounds texel access.
 ====
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_image_robustness[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_image_robustness[]
 
 Robust image access 2 can: be enabled by
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 specifying ename:VK_PIPELINE_ROBUSTNESS_IMAGE_BEHAVIOR_ROBUST_IMAGE_ACCESS_2
 in slink:VkPipelineRobustnessCreateInfo, or specifying
 ename:VK_PIPELINE_ROBUSTNESS_IMAGE_BEHAVIOR_DEVICE_DEFAULT and enabling
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 the <<features-robustImageAccess2,pname:robustImageAccess2>> feature.
 
 If robust image access 2 is enabled, accesses to image descriptors are
@@ -2418,9 +2418,9 @@ based on the format.
 
 If a value was previously written to the same out of bounds location in the
 same shader invocation, that value may: be returned instead; using
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:VolatileTexel image operand, the code:Volatile memory semantic, or
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 the code:Volatile decoration to load the value will prevent prior stored
 values from being returned.
 endif::VK_KHR_robustness2,VK_EXT_robustness2[]
@@ -2470,7 +2470,7 @@ assumes that the other invocation has been launched and will complete its
 writes in finite time.
 ====
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
 The <<memory-model,Memory Model>> appendix defines the terminology and rules
 for how to correctly communicate between shader invocations, such as when a
@@ -2478,9 +2478,9 @@ write is <<memory-model-visible-to,Visible-To>> a read, and what constitutes
 a <<memory-model-access-data-race,Data Race>>.
 Applications must: not cause a data race.
 
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
-ifndef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifndef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
 Stores issued to different memory locations within a single shader
 invocation may: not be visible to other invocations, or may: not become
@@ -2547,7 +2547,7 @@ Atomics allow shaders to use shared global addresses for mutual exclusion or
 as counters, among other uses.
 ====
 
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
 
 [[shaders-inputs]]
@@ -2603,7 +2603,7 @@ shader, potentially in parallel.
 Task shaders execute in _global workgroups_ which are divided into a number
 of _local workgroups_ with a size that can: be set by assigning a value to
 the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
 execution mode or via an object decorated by the code:WorkgroupSize
 decoration.
 An invocation within a local workgroup can: share data with other members of
@@ -2651,7 +2651,7 @@ shader, potentially in parallel.
 Mesh shaders execute in _global workgroups_ which are divided into a number
 of _local workgroups_ with a size that can: be set by assigning a value to
 the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
 execution mode or via an object decorated by the code:WorkgroupSize
 decoration.
 An invocation within a local workgroup can: share data with other members of
@@ -2699,7 +2699,7 @@ shader, potentially in parallel.
 Cluster Culling shaders execute in _global workgroups_ which are divided
 into a number of _local workgroups_ with a size that can: be set by
 assigning a value to the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
 execution mode or via an object decorated by the code:WorkgroupSize
 decoration.
 An invocation within a local workgroup can: share data with other members of
@@ -2918,7 +2918,7 @@ shader, potentially in parallel.
 Compute shaders execute in _global workgroups_ which are divided into a
 number of _local workgroups_ with a size that can: be set by assigning a
 value to the code:LocalSize
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_maintenance4[or code:LocalSizeId]
 execution mode or via an object decorated by the code:WorkgroupSize
 decoration.
 An invocation within a local workgroup can: share data with other members of
@@ -3220,7 +3220,7 @@ communicate between devices.
 
 All invocations executed on a single device form a _device scope instance_.
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 If the <<features-vulkanMemoryModel, pname:vulkanMemoryModel>> and
 <<features-vulkanMemoryModelDeviceScope,
 pname:vulkanMemoryModelDeviceScope>> features are enabled, this scope is
@@ -3235,19 +3235,19 @@ code:Device code:Scope with the code:OpReadClockKHR instruction will read
 from a clock that is consistent across invocations in the same device scope
 instance.
 endif::VK_KHR_shader_clock[]
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
 There is no method to synchronize the execution of these invocations within
 SPIR-V, and this can: only be done with API synchronization primitives.
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
 Invocations executing on different devices in a device group operate in
 separate device scope instances.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_device_group[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_device_group[]
 
-ifndef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifndef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 The scope only extends to the queue family, not the whole device.
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
 
 [[shaders-scope-queue-family]]
@@ -3257,20 +3257,20 @@ Invocations executed by queues in a given queue family form a _queue family
 scope instance_.
 
 This scope is identified in SPIR-V as the
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 code:QueueFamily code:Scope if the <<features-vulkanMemoryModel,
 pname:vulkanMemoryModel>> feature is enabled, or if not, the
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 code:Device code:Scope, which can: be used as a code:Memory code:Scope for
 barrier and atomic operations.
 
 ifdef::VK_KHR_shader_clock[]
 If the <<features-shaderDeviceClock, pname:shaderDeviceClock>> feature is
 enabled,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 but the <<features-vulkanMemoryModelDeviceScope,
 pname:vulkanMemoryModelDeviceScope>> feature is not enabled,
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 using the code:Device code:Scope with the code:OpReadClockKHR instruction
 will read from a clock that is consistent across invocations in the same
 queue family scope instance.
@@ -3403,7 +3403,7 @@ code:OpEntryPoint are counted.
 Before SPIR-V version 1.4, all variables declared with the code:Workgroup
 storage class in the module are counted.
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 [[shaders-scope-subgroup]]
 === Subgroup
 
@@ -3464,7 +3464,7 @@ the wrong invocation.
 Applications should rely on implementations to do this kind of optimization
 automatically where the implementation can, rather than trying to force it.
 ====
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 
 [[shaders-scope-quad]]
@@ -3510,7 +3510,7 @@ with adjacent local invocation indices [eq]#(l~i~)#, where:
 
 endif::VK_KHR_compute_shader_derivatives,VK_NV_compute_shader_derivatives[]
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 In all shaders, each invocation in a quad scope instance is formed of
 invocations in adjacent subgroup invocation indices [eq]#(s~i~)#, where:
 
@@ -3520,40 +3520,40 @@ invocations in adjacent subgroup invocation indices [eq]#(s~i~)#, where:
 
 Each invocation in a quad scope instance must: be in the same
 <<shaders-scope-subgroup, subgroup>>.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
-ifndef::VK_COMPUTE_VERSION_1_1[]
+ifndef::VK_SHADER_VERSION_1_1[]
 The specific set of invocations that make up a quad scope instance in other
 shader stages is undefined:.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 ifdef::VK_GRAPHICS_VERSION_1_0[]
 In a fragment shader, each invocation in a quad scope instance must: be in
 the same <<shaders-scope-primitive, primitive scope instance>>.
 endif::VK_GRAPHICS_VERSION_1_0[]
 
-ifndef::VK_COMPUTE_VERSION_1_1[]
+ifndef::VK_SHADER_VERSION_1_1[]
 For <<shaders-scope-workgroup, shaders that have defined workgroups>>, each
 invocation in a quad scope instance must: be in the same
 <<shaders-scope-workgroup, local workgroup>>.
 
 In other shader stages, each invocation in a quad scope instance must: be in
 the same <<shaders-scope-device, device scope instance>>.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 ifdef::VK_GRAPHICS_VERSION_1_0[Fragment]
-ifdef::VK_KHR_compute_shader_derivatives,VK_NV_compute_shader_derivatives,VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_KHR_compute_shader_derivatives,VK_NV_compute_shader_derivatives,VK_SHADER_VERSION_1_1[]
 ifdef::VK_KHR_compute_shader_derivatives[, mesh, task,]
 ifdef::VK_GRAPHICS_VERSION_1_0[and compute]
 ifndef::VK_GRAPHICS_VERSION_1_0[Compute]
-endif::VK_KHR_compute_shader_derivatives,VK_NV_compute_shader_derivatives,VK_COMPUTE_VERSION_1_1[]
+endif::VK_KHR_compute_shader_derivatives,VK_NV_compute_shader_derivatives,VK_SHADER_VERSION_1_1[]
 shaders have defined quad scope instances.
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 If the <<limits-subgroupQuadOperationsInAllStages,
 pname:quadOperationsInAllStages>> limit is supported, any
 <<limits-subgroupSupportedStages, shader stages that support subgroup
 operations>> also have defined quad scope instances.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 
 ifdef::VK_EXT_fragment_shader_interlock[]
@@ -3618,10 +3618,10 @@ endif::VK_EXT_fragment_shader_interlock[]
 Invocations in <<shaders-scope-workgroup, shaders that have defined
 workgroups>> must: be in a <<shaders-scope-workgroup, local workgroup>>.
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 Invocations in <<shaders-scope-subgroup, shaders that have a defined
 subgroup scope>> must: be in a <<shaders-scope-subgroup, subgroup>>.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 Invocations in <<shaders-scope-quad, shaders that have a defined quad
 scope>> must: be in a <<shaders-scope-quad, quad scope instance>>.
@@ -3630,7 +3630,7 @@ All invocations in all stages must: be in a <<shaders-scope-command,command
 scope instance>>.
 
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 [[shaders-group-operations]]
 == Group Operations
 
@@ -3739,7 +3739,7 @@ creation time.
 The operations supported are add, mul, min, max, and, or, xor.
 
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 [[shaders-group-operations-rotate]]
 === Rotate Group Operations
 
@@ -3752,7 +3752,7 @@ individual partitions of a group.
 The partitions for clustered rotate group operations are consecutive
 power-of-two size groups of invocations and the cluster size must: be known
 at pipeline creation time.
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 
 
 
@@ -3781,7 +3781,7 @@ index_ in the <<spirv-spec,SPIR-V Specification>>.
 For code:OpGroupNonUniformQuadBroadcast this value is equal to code:Index.
 For code:OpGroupNonUniformQuadSwap, it is equal to the implicit code:Index
 used by each participating invocation.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 
 ifdef::VK_GRAPHICS_VERSION_1_0,VK_KHR_compute_shader_derivatives,VK_NV_compute_shader_derivatives[]
 [[shaders-derivative-operations]]
@@ -3917,9 +3917,9 @@ ifdef::VK_GRAPHICS_VERSION_1_0[]
 == Helper Invocations
 
 When performing <<shaders-derivative-operations, derivative>>
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 or <<shaders-quad-operations, quad group>>
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 operations in a fragment shader, additional invocations may: be spawned in
 order to ensure correct results.
 These additional invocations are known as _helper invocations_ and can: be
@@ -3939,7 +3939,7 @@ behave more like code:Private variables for the duration of the shader
 invocation.
 ====
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 ifdef::VK_KHR_shader_maximal_reconvergence[]
 If the code:MaximallyReconvergesKHR execution mode is applied to the entry
 point, helper invocations must: remain active for all instructions for the
@@ -3956,7 +3956,7 @@ and <<shaders-quad-operations, quad group>> operations.
 All invocations in a quad scope instance may: become permanently inactive at
 any point once the only remaining invocations in that quad scope instance
 are helper invocations.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 endif::VK_GRAPHICS_VERSION_1_0[]
 
 
@@ -4084,7 +4084,7 @@ multiple of the shader's effective subgroup size.
 ====
 endif::VK_NV_cooperative_matrix2[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 [NOTE]
 ====
 The intended usage of pname:subgroupSize is:
@@ -4111,7 +4111,7 @@ endif::VK_EXT_shader_object[]
     effective subgroup size is
     slink:VkPhysicalDeviceSubgroupProperties::pname:subgroupSize, and the
     application should query with that value.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 ====
 
 .Valid Usage
@@ -4131,7 +4131,7 @@ endif::VK_NV_cooperative_matrix2[]
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-subgroupSize-13374]]
     If pname:subgroupSize does not equal `0`, pname:subgroupSize must: be a
     power of two
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-scope-13375]]
     If pname:scope is ename:VK_SCOPE_SUBGROUP_KHR, pname:subgroupSize does
     not equal `0`, and the
@@ -4143,13 +4143,13 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
     <<features-subgroupSizeControl,pname:subgroupSizeControl>> feature is
     supported, pname:subgroupSize must: be less than or equal to
     <<limits-maxSubgroupSize, pname:maxSubgroupSize>>
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-scope-13377]]
     If pname:scope is ename:VK_SCOPE_SUBGROUP_KHR,
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
     the <<features-subgroupSizeControl,pname:subgroupSizeControl>> feature
     is not supported,
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
     and pname:subgroupSize does not equal `0`, pname:subgroupSize must: be
     equal to slink:VkPhysicalDeviceSubgroupProperties::pname:subgroupSize
   * [[VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-invocations-13378]]
@@ -4725,7 +4725,7 @@ conditions are satisfied:
     ename:VK_SCOPE_WORKGROUP_KHR,
     slink:VkPhysicalDeviceCooperativeMatrixInfo2EXT::pname:invocations
     matches the number of invocations in the local workgroup.
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * If the shader was created with
     ename:VK_PIPELINE_SHADER_STAGE_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT
 ifdef::VK_EXT_shader_object[]
@@ -4744,11 +4744,11 @@ ifdef::VK_EXT_shader_object[]
 endif::VK_EXT_shader_object[]
     set, slink:VkPhysicalDeviceCooperativeMatrixInfo2EXT::pname:subgroupSize
     equals the shader's effective subgroup size.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
-ifndef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifndef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
   * slink:VkPhysicalDeviceCooperativeMatrixInfo2EXT::pname:subgroupSize
     equals the shader's effective subgroup size.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 
 [[shaders-cooperative-matrix-properties2-type-matching]]
 ===== VkCooperativeMatrixProperties2EXT Type Matching

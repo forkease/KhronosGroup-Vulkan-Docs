@@ -62,13 +62,13 @@ Multiple Pipeline Creation>>.
     the ename:VK_PIPELINE_CREATE_DERIVATIVE_BIT flag, the base pipeline
     must: have been created with the
     ename:VK_PIPELINE_CREATE_ALLOW_DERIVATIVES_BIT flag set
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
   * [[VUID-vkCreateExecutionGraphPipelinesAMDX-pipelineCache-09127]]
     If pname:pipelineCache was created with
     ename:VK_PIPELINE_CACHE_CREATE_EXTERNALLY_SYNCHRONIZED_BIT, host access
     to pname:pipelineCache must: be
     <<fundamentals-threadingbehavior,externally synchronized>>
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
 include::{chapters}/commonvalidity/pipeline_create_common.adoc[]
 ****
 
@@ -198,12 +198,12 @@ endif::VK_EXT_graphics_pipeline_library[]
     code:PayloadNodeSparseArrayAMDX decoration, there must: be a node in the
     graph corresponding to every index from 0 to its
     code:PayloadNodeArraySizeAMDX decoration
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
   * [[VUID-VkExecutionGraphPipelineCreateInfoAMDX-flags-12334]]
     pname:flags must: not include
     ename:VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT nor
     ename:VK_PIPELINE_CREATE_PROTECTED_ACCESS_ONLY_BIT
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
 ifdef::VK_EXT_descriptor_heap[]
   * [[VUID-VkExecutionGraphPipelineCreateInfoAMDX-flags-11271]]
     If slink:VkPipelineCreateFlags2CreateInfoKHR::pname:flags includes

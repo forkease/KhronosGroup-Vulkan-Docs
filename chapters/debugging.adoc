@@ -51,14 +51,14 @@ endif::VKSC_VERSION_1_0[]
 | ename:VK_OBJECT_TYPE_DESCRIPTOR_SET        | slink:VkDescriptorSet
 | ename:VK_OBJECT_TYPE_FRAMEBUFFER           | slink:VkFramebuffer
 | ename:VK_OBJECT_TYPE_COMMAND_POOL          | slink:VkCommandPool
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 | ename:VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION | slink:VkSamplerYcbcrConversion
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_descriptor_update_template[]
 ifndef::VKSC_VERSION_1_0[]
 | ename:VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE | slink:VkDescriptorUpdateTemplate
 endif::VKSC_VERSION_1_0[]
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_descriptor_update_template[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_descriptor_update_template[]
 ifdef::VK_BASE_VERSION_1_3,VK_EXT_private_data[]
 | ename:VK_OBJECT_TYPE_PRIVATE_DATA_SLOT | slink:VkPrivateDataSlot
 endif::VK_BASE_VERSION_1_3,VK_EXT_private_data[]
@@ -1480,14 +1480,14 @@ ifdef::VK_KHR_display[]
 | ename:VK_DEBUG_REPORT_OBJECT_TYPE_DISPLAY_KHR_EXT           | slink:VkDisplayKHR
 | ename:VK_DEBUG_REPORT_OBJECT_TYPE_DISPLAY_MODE_KHR_EXT      | slink:VkDisplayModeKHR
 endif::VK_KHR_display[]
-ifndef::VK_COMPUTE_VERSION_1_1[]
+ifndef::VK_SHADER_VERSION_1_1[]
 ifdef::VK_KHR_descriptor_update_template[]
 | ename:VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR_EXT | slink:VkDescriptorUpdateTemplate
 endif::VK_KHR_descriptor_update_template[]
-endif::VK_COMPUTE_VERSION_1_1[]
-ifdef::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 | ename:VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_EXT | slink:VkDescriptorUpdateTemplate
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 |====
 
 [NOTE]

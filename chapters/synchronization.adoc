@@ -1034,9 +1034,9 @@ endif::VK_HUAWEI_subpass_shading[]
     stage.
   * ename:VK_ACCESS_2_SHADER_STORAGE_READ_BIT specifies read access to a
     <<descriptors-storagebuffer, storage buffer>>,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
     <<descriptors-physical-storage-buffer, physical storage buffer>>,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
     <<descriptors-storagetexelbuffer, storage texel buffer>>, or
     <<descriptors-storageimage, storage image>> in any shader pipeline
     stage.
@@ -1057,9 +1057,9 @@ endif::VK_KHR_ray_tracing_maintenance1[]
 include::{generated}/sync/flagDefinitions/VK_ACCESS_2_SHADER_READ_BIT.adoc[]
   * ename:VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT specifies write access to a
     <<descriptors-storagebuffer, storage buffer>>,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
     <<descriptors-physical-storage-buffer, physical storage buffer>>,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_buffer_device_address[]
     <<descriptors-storagetexelbuffer, storage texel buffer>>, or
     <<descriptors-storageimage, storage image>> in any shader pipeline
     stage.
@@ -1497,9 +1497,9 @@ endif::VK_HUAWEI_subpass_shading[]
     <<descriptors-uniformtexelbuffer, uniform texel buffer>>,
     <<descriptors-sampledimage, sampled image>>,
     <<descriptors-storagebuffer, storage buffer>>,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     <<descriptors-physical-storage-buffer, physical storage buffer>>,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 ifdef::VK_NV_ray_tracing,VK_KHR_ray_tracing_pipeline[]
     <<shader-binding-table, shader binding table>>,
 endif::VK_NV_ray_tracing,VK_KHR_ray_tracing_pipeline[]
@@ -1511,9 +1511,9 @@ endif::VK_ARM_tensors[]
     stage.
   * ename:VK_ACCESS_SHADER_WRITE_BIT specifies write access to a
     <<descriptors-storagebuffer, storage buffer>>,
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     <<descriptors-physical-storage-buffer, physical storage buffer>>,
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
 ifdef::VK_ARM_tensors[]
     <<descriptors-storagetensor,storage tensor>>,
 endif::VK_ARM_tensors[]
@@ -5451,7 +5451,7 @@ more elink:VkSemaphoreImportFlagBits.
 endif::VK_BASE_VERSION_1_1,VK_KHR_external_semaphore[]
 
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 [[synchronization-events]]
 == Events
 
@@ -5554,18 +5554,18 @@ include::{generated}/validity/structs/VkEventCreateInfo.adoc[]
 --
 include::{generated}/api/enums/VkEventCreateFlagBits.adoc[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
   * ename:VK_EVENT_CREATE_DEVICE_ONLY_BIT specifies that host event commands
     will not be used with this event.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
-ifndef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifndef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 [NOTE]
 ====
 All bits for this type are defined by extensions, and none of those
 extensions are enabled in this build of the Specification.
 ====
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 --
 
 [open,refpage='VkEventCreateFlags',desc='Bitmask of event creation flag bits',type='flags']
@@ -5640,14 +5640,14 @@ state has no effect.
 
 include::{chapters}/commonvalidity/no_dynamic_allocations_common.adoc[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 .Valid Usage
 ****
   * [[VUID-vkGetEventStatus-event-03940]]
     pname:event must: not have been created with
     ename:VK_EVENT_CREATE_DEVICE_ONLY_BIT
 ****
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 include::{generated}/validity/protos/vkGetEventStatus.adoc[]
 --
@@ -5681,7 +5681,7 @@ progress>> section.
 
 include::{chapters}/commonvalidity/no_dynamic_allocations_common.adoc[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 .Valid Usage
 ****
   * [[VUID-vkSetEvent-event-03941]]
@@ -5691,7 +5691,7 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
     pname:event must: not be waited on by a command buffer in the
     <<commandbuffers-lifecycle, pending state>>
 ****
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 include::{generated}/validity/protos/vkSetEvent.adoc[]
 --
@@ -5719,7 +5719,7 @@ operation occurs.
     There must: be an execution dependency between fname:vkResetEvent and
     the execution of any flink:vkCmdWaitEvents that includes pname:event in
     its pname:pEvents parameter
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
   * [[VUID-vkResetEvent-event-03822]]
     There must: be an execution dependency between fname:vkResetEvent and
     the execution of any flink:vkCmdWaitEvents2 that includes pname:event in
@@ -5727,7 +5727,7 @@ ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
   * [[VUID-vkResetEvent-event-03823]]
     pname:event must: not have been created with
     ename:VK_EVENT_CREATE_DEVICE_ONLY_BIT
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 ****
 
 include::{generated}/validity/protos/vkResetEvent.adoc[]
@@ -5737,14 +5737,14 @@ The state of an event can: also be updated on the device by commands
 inserted in command buffers.
 
 [[synchronization-events-signaling-device]]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 [open,refpage='vkCmdSetEvent2',desc='Set an event object to signaled state',type='protos']
 --
 To signal an event from a device, call:
 
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
 include::{generated}/api/protos/vkCmdSetEvent2.adoc[]
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 
 ifdef::VK_KHR_synchronization2[]
 include::{generated}/api/protos/vkCmdSetEvent2KHR.adoc[]
@@ -5930,7 +5930,7 @@ endif::VK_ARM_tensors[]
 
 include::{generated}/validity/structs/VkDependencyInfo.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 [open,refpage='vkCmdSetEvent',desc='Set an event object to signaled state',type='protos']
 --
@@ -5948,13 +5948,13 @@ include::{generated}/api/protos/vkCmdSetEvent.adoc[]
     <<synchronization-dependencies-scopes, synchronization scope>>.
 
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 fname:vkCmdSetEvent behaves identically to flink:vkCmdSetEvent2, except that
 it does not define an access scope, and must: only be used with
 flink:vkCmdWaitEvents, not flink:vkCmdWaitEvents2.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
-ifndef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifndef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 When flink:vkCmdSetEvent is submitted to a queue, it defines an execution
 dependency on commands that were submitted before it, and defines an event
 signal operation which sets the event to the signaled state.
@@ -5972,7 +5972,7 @@ includes only the event signal operation.
 If pname:event is already in the signaled state when flink:vkCmdSetEvent is
 executed on the device, then flink:vkCmdSetEvent has no effect, no event
 signal operation occurs, and no execution dependency is generated.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 .Valid Usage
 ****
@@ -5998,16 +5998,16 @@ include::{generated}/validity/protos/vkCmdSetEvent.adoc[]
 --
 
 [[synchronization-events-unsignaling-device]]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 [open,refpage='vkCmdResetEvent2',desc='Reset an event object to non-signaled state',type='protos']
 --
 :refpage: vkCmdResetEvent2
 
 To unsignal the event from a device, call:
 
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
 include::{generated}/api/protos/vkCmdResetEvent2.adoc[]
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 
 ifdef::VK_KHR_synchronization2[]
 include::{generated}/api/protos/vkCmdResetEvent2KHR.adoc[]
@@ -6067,7 +6067,7 @@ endif::VK_BASE_VERSION_1_1,VK_KHR_device_group[]
 
 include::{generated}/validity/protos/vkCmdResetEvent2.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 [open,refpage='vkCmdResetEvent',desc='Reset an event object to non-signaled state',type='protos']
 --
@@ -6084,11 +6084,11 @@ include::{generated}/api/protos/vkCmdResetEvent.adoc[]
     the <<synchronization-pipeline-stages, source stage mask>> used to
     determine when the pname:event is unsignaled.
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 fname:vkCmdResetEvent behaves identically to flink:vkCmdResetEvent2.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
-ifndef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifndef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 When flink:vkCmdResetEvent is submitted to a queue, it defines an execution
 dependency on commands that were submitted before it, and defines an event
 unsignal operation which resets the event to the unsignaled state.
@@ -6106,7 +6106,7 @@ includes only the event unsignal operation.
 If pname:event is already in the unsignaled state when flink:vkCmdResetEvent
 is executed on the device, then flink:vkCmdResetEvent has no effect, no
 event unsignal operation occurs, and no execution dependency is generated.
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 .Valid Usage
 ****
@@ -6126,13 +6126,13 @@ include::{chapters}/commonvalidity/stage_mask_common.adoc[]
     the execution of any earlier flink:vkCmdWaitEvents in
     <<synchronization-submission-order,submission order>> that includes
     pname:event in its pname:pEvents parameter
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
   * [[VUID-vkCmdResetEvent-event-03835]]
     There must: be an execution dependency between fname:vkCmdResetEvent and
     the execution of any earlier flink:vkCmdWaitEvents2 in
     <<synchronization-submission-order,submission order>> that includes
     pname:event in its pname:pEvents parameter
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 ifdef::VK_BASE_VERSION_1_1,VK_KHR_device_group[]
   * [[VUID-vkCmdResetEvent-commandBuffer-01157]]
     pname:commandBuffer's current device mask must: include exactly one
@@ -6143,7 +6143,7 @@ endif::VK_BASE_VERSION_1_1,VK_KHR_device_group[]
 include::{generated}/validity/protos/vkCmdResetEvent.adoc[]
 --
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 [open,refpage='vkCmdWaitEvents2',desc='Wait for one or more events',type='protos']
 --
 :refpage: vkCmdWaitEvents2
@@ -6152,9 +6152,9 @@ To wait for one or more events to enter the signaled state on a device,
 call:
 
 [[synchronization-events-waiting-device]]
-ifdef::VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_SHADER_VERSION_1_3[]
 include::{generated}/api/protos/vkCmdWaitEvents2.adoc[]
-endif::VK_COMPUTE_VERSION_1_3[]
+endif::VK_SHADER_VERSION_1_3[]
 
 ifdef::VK_KHR_synchronization2[]
 include::{generated}/api/protos/vkCmdWaitEvents2KHR.adoc[]
@@ -6322,7 +6322,7 @@ endif::VK_QCOM_tile_shading[]
 
 include::{generated}/validity/protos/vkCmdWaitEvents2.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 [open,refpage='vkCmdWaitEvents',desc='Wait for one or more events and insert a set of memory',type='protos']
 --
@@ -6357,7 +6357,7 @@ include::{generated}/api/protos/vkCmdWaitEvents.adoc[]
   * pname:pImageMemoryBarriers is a pointer to an array of
     slink:VkImageMemoryBarrier structures.
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 fname:vkCmdWaitEvents is largely similar to flink:vkCmdWaitEvents2, but can:
 only wait on signal operations defined by flink:vkCmdSetEvent.
 As flink:vkCmdSetEvent does not define any access scopes,
@@ -6373,7 +6373,7 @@ visibility operations>> or <<synchronization-image-layout-transitions, image
 layout transitions>> in advance as they do with flink:vkCmdSetEvent2 and
 flink:vkCmdWaitEvents2.
 ====
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 When fname:vkCmdWaitEvents is submitted to a queue, it defines a memory
 dependency between prior event signal operations on the same queue or the
@@ -6424,7 +6424,7 @@ each define a set of <<synchronization-memory-barriers, memory barriers>>.
 If no memory barriers are specified, then the second access scope includes
 no accesses.
 
-ifndef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifndef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 [NOTE]
 ====
 flink:vkCmdWaitEvents is used with flink:vkCmdSetEvent to define a memory
@@ -6441,13 +6441,13 @@ flink:vkCmdWaitEvents.
 ====
 Applications should be careful to avoid race conditions when using events.
 There is no direct ordering guarantee between flink:vkCmdWaitEvents and
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[flink:vkCmdResetEvent2,]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[flink:vkCmdResetEvent2,]
 flink:vkCmdResetEvent, or flink:vkCmdSetEvent.
 Another execution dependency (e.g. a pipeline barrier or semaphore with
 ename:VK_PIPELINE_STAGE_ALL_COMMANDS_BIT) is needed to prevent such a race
 condition.
 ====
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 
 .Valid Usage
 ****
@@ -6495,11 +6495,11 @@ ifdef::VK_BASE_VERSION_1_1,VK_KHR_device_group[]
     pname:commandBuffer's current device mask must: include exactly one
     physical device
 endif::VK_BASE_VERSION_1_1,VK_KHR_device_group[]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
   * [[VUID-vkCmdWaitEvents-pEvents-03847]]
     Elements of pname:pEvents must: not have been signaled by
     flink:vkCmdSetEvent2
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_synchronization2[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_synchronization2[]
 ifdef::VK_QCOM_tile_shading[]
   * [[VUID-vkCmdWaitEvents-None-10655]]
     This command must: not be recorded when
@@ -6510,7 +6510,7 @@ endif::VK_QCOM_tile_shading[]
 
 include::{generated}/validity/protos/vkCmdWaitEvents.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 
 [[synchronization-pipeline-barriers]]
@@ -6806,14 +6806,14 @@ ifdef::VK_KHR_maintenance8[]
     performing a <<synchronization-queue-transfers, queue family ownership
     transfer>>.
 endif::VK_KHR_maintenance8[]
-ifdef::VK_KHR_synchronization2,VK_COMPUTE_VERSION_1_3[]
+ifdef::VK_KHR_synchronization2,VK_SHADER_VERSION_1_3[]
 ifdef::VK_KHR_maintenance9[]
   * ename:VK_DEPENDENCY_ASYMMETRIC_EVENT_BIT_KHR specifies that the access
     scopes of flink:vkCmdSetEvent2 and flink:vkCmdWaitEvents2 do not need to
     match for a given event when it is specified in both commands, and the
     access scope of flink:vkCmdSetEvent2 is empty.
 endif::VK_KHR_maintenance9[]
-endif::VK_KHR_synchronization2,VK_COMPUTE_VERSION_1_3[]
+endif::VK_KHR_synchronization2,VK_SHADER_VERSION_1_3[]
 --
 
 [open,refpage='VkDependencyFlags',desc='Bitmask of VkDependencyFlagBits',type='flags']

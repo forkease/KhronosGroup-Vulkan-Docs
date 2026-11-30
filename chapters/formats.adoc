@@ -2116,10 +2116,10 @@ endif::VK_BASE_VERSION_1_1,VK_KHR_maintenance1[]
 ====
 
 If pname:format is block-compressed,
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 <<formats-requiring-sampler-ycbcr-conversion, requires sampler {YCbCr}
 conversion>>,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 or is a depth/stencil format then pname:bufferFeatures must: not support any
 features for the format.
 
@@ -2160,9 +2160,9 @@ slink:VkDrmFormatModifierPropertiesEXT::pname:drmFormatModifierTilingFeatures,
 endif::VK_EXT_image_drm_format_modifier[]
 specifying that the features are supported by <<VkImage,images>> or
 <<VkImageView,image views>>
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 or <<VkSamplerYcbcrConversion,sampler {YCbCr} conversion objects>>
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 created with the queried
 flink:vkGetPhysicalDeviceFormatProperties::pname:format:
 
@@ -2242,13 +2242,13 @@ ifdef::VK_BASE_VERSION_1_1,VK_KHR_maintenance1[]
     ename:VK_FORMAT_FEATURE_TRANSFER_DST_BIT is implied to be set when the
     format feature flag is not 0.
 endif::VK_BASE_VERSION_1_1,VK_KHR_maintenance1[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
   * ename:VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT specifies that
     sname:VkImage can: be used as a sampled image with a min or max
     elink:VkSamplerReductionMode.
     This bit must: only be exposed for formats that also support the
     ename:VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 ifdef::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
   * ename:VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT specifies
     that sname:VkImage can: be used with a sampler that has either of
@@ -2260,7 +2260,7 @@ ifdef::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
     If the format being queried is a depth/stencil format, this only
     specifies that the depth aspect is cubic filterable.
 endif::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
   * ename:VK_FORMAT_FEATURE_MIDPOINT_CHROMA_SAMPLES_BIT specifies that an
     application can: define a <<samplers-YCbCr-conversion,sampler {YCbCr}
     conversion>> using this format as a source, and that an image of this
@@ -2310,7 +2310,7 @@ ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     creation.
     An implementation must: not set ename:VK_FORMAT_FEATURE_DISJOINT_BIT for
     _single-plane formats_.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 ifdef::VK_EXT_fragment_density_map[]
   * ename:VK_FORMAT_FEATURE_FRAGMENT_DENSITY_MAP_BIT_EXT specifies that an
     image view can: be used as a
@@ -2707,9 +2707,9 @@ endif::VK_KHR_format_feature_flags2[]
 The following bits may: be set in pname:linearTilingFeatures and
 pname:optimalTilingFeatures, specifying that the features are supported by
 <<VkImage,images>> or <<VkImageView,image views>>
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 or <<VkSamplerYcbcrConversion,sampler {YCbCr} conversion objects>>
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 created with the queried
 flink:vkGetPhysicalDeviceFormatProperties2::pname:format:
 
@@ -2768,13 +2768,13 @@ ifdef::VK_BASE_VERSION_1_1,VK_KHR_maintenance1[]
     be used as a destination image for <<copies, copy commands>> and
     <<clears, clear commands>>.
 endif::VK_BASE_VERSION_1_1,VK_KHR_maintenance1[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
   * ename:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT specifies that
     sname:VkImage can: be used as a sampled image with a min or max
     elink:VkSamplerReductionMode.
     This bit must: only be exposed for formats that also support the
     ename:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 ifdef::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
   * ename:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT specifies that
     sname:VkImage can: be used with a sampler that has either of
@@ -2786,7 +2786,7 @@ ifdef::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
     If the format being queried is a depth/stencil format, this only
     specifies that the depth aspect is cubic filterable.
 endif::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
   * ename:VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT specifies that an
     application can: define a <<samplers-YCbCr-conversion,sampler {YCbCr}
     conversion>> using this format as a source, and that an image of this
@@ -2836,7 +2836,7 @@ ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     creation.
     An implementation must: not set ename:VK_FORMAT_FEATURE_2_DISJOINT_BIT
     for _single-plane formats_.
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 ifdef::VK_EXT_fragment_density_map[]
   * ename:VK_FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT specifies that an
     image view can: be used as a
@@ -3355,9 +3355,9 @@ endif::VK_BASE_VERSION_1_1,VK_KHR_maintenance1[]
 |ename:VK_FORMAT_FEATURE_BLIT_DST_BIT
 |ename:VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT
 |ename:VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 |ename:VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_sampler_filter_minmax[]
 ifdef::VK_KHR_copy_memory_indirect[]
 |ename:VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR
 endif::VK_KHR_copy_memory_indirect[]
@@ -4053,7 +4053,7 @@ view types must: be supported for those formats:
 
 endif::VK_IMG_filter_cubic,VK_EXT_filter_cubic[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 
 To be used with sname:VkImageView with pname:subresourceRange.aspectMask
 equal to ename:VK_IMAGE_ASPECT_COLOR_BIT, <<samplers-YCbCr-conversion,
@@ -4141,7 +4141,7 @@ To determine whether the implementation supports sparse image creation flags
 with these formats use flink:vkGetPhysicalDeviceImageFormatProperties or
 flink:vkGetPhysicalDeviceImageFormatProperties2.
 
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 
 ifdef::VK_EXT_fragment_density_map[]
 ename:VK_FORMAT_FEATURE_FRAGMENT_DENSITY_MAP_BIT_EXT must: be supported for

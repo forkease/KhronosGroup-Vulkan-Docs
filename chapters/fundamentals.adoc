@@ -1255,10 +1255,10 @@ immediately result in undefined: behavior>>.
 
 These are intended to be compatible with poison values defined by the LLVM
 specification (https://llvm.org/docs/UndefinedBehavior.html#poison-values).
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 They are also compatible with poison values in the <<spirv-spec,SPIR-V
 Specification>>.
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 [NOTE]
 ====
@@ -1306,9 +1306,9 @@ Poison values are only generated in a handful of ways:
   ** See <<fundamentals-poison-consumption,Consumption>> for more
      information
   * Input from an external source
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
   ** E.g. a value written by SPIR-V code that generates poison values
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 There are no other ways to generate poison values.
 
@@ -1321,9 +1321,9 @@ undefined: behavior or propagate poison to the result(s) of the operation.
 Consuming poison in any of the following ways is undefined: behavior:
 
   * As a pointer/address that is dereferenced
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
   * As a descriptor that is dereferenced
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
   * When the input must: be within a specific set of values
   ** E.g. a range, a particular alignment, or a set of enumerants
   * When poison is explicitly disallowed by the operation
@@ -1351,13 +1351,13 @@ only result in poison if the poison value is selected, or if the condition
 itself is poison.
 
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 ==== SPIR-V Poison Values
 
 The SPIR-V definition of poison is fully compatible with the Vulkan
 definition of poison, meaning that a poison value generated in SPIR-V and
 passed to Vulkan will be poison in Vulkan, and vice versa.
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 
 ==== Host Environment
@@ -1424,11 +1424,11 @@ ifdef::VK_KHR_deferred_host_operations[]
   * ename:VK_OPERATION_NOT_DEFERRED_KHR A deferred operation was requested
     and no operations were deferred.
 endif::VK_KHR_deferred_host_operations[]
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
   * ename:VK_PIPELINE_COMPILE_REQUIRED A requested pipeline creation would
     have required compilation, but the application requested compilation to
     not be performed.
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
 ifdef::VK_KHR_pipeline_binary[]
   * ename:VK_PIPELINE_BINARY_MISSING_KHR The application attempted to create
     a pipeline binary by querying an internal cache, but the internal cache
@@ -1516,10 +1516,10 @@ ifdef::VK_BASE_VERSION_1_1,VK_KHR_external_memory,VK_KHR_external_semaphore,VK_K
   * ename:VK_ERROR_INVALID_EXTERNAL_HANDLE An external handle is not a valid
     handle of the specified type.
 endif::VK_BASE_VERSION_1_1,VK_KHR_external_memory,VK_KHR_external_semaphore,VK_KHR_external_fence[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * ename:VK_ERROR_FRAGMENTATION A descriptor pool creation has failed due
     to fragmentation.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 ifdef::VK_EXT_buffer_device_address[]
   * ename:VK_ERROR_INVALID_DEVICE_ADDRESS_EXT A buffer creation failed
     because the requested address is not available.

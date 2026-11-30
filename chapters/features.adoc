@@ -71,7 +71,7 @@ ifdef::VK_KHR_draw_indirect_count[]
 | `apiext:VK_KHR_draw_indirect_count`          | <<features-drawIndirectCount, pname:drawIndirectCount>>
 endif::VK_KHR_draw_indirect_count[]
 endif::VK_GRAPHICS_VERSION_1_2[]
-ifdef::VK_COMPUTE_VERSION_1_2[]
+ifdef::VK_SHADER_VERSION_1_2[]
 ifdef::VK_KHR_sampler_mirror_clamp_to_edge[]
 | `apiext:VK_KHR_sampler_mirror_clamp_to_edge` | <<features-samplerMirrorClampToEdge, pname:samplerMirrorClampToEdge>>
 endif::VK_KHR_sampler_mirror_clamp_to_edge[]
@@ -81,17 +81,17 @@ endif::VK_EXT_descriptor_indexing[]
 ifdef::VK_EXT_sampler_filter_minmax[]
 | `apiext:VK_EXT_sampler_filter_minmax`        | <<features-samplerFilterMinmax, pname:samplerFilterMinmax>>
 endif::VK_EXT_sampler_filter_minmax[]
-endif::VK_COMPUTE_VERSION_1_2[]
+endif::VK_SHADER_VERSION_1_2[]
 ifdef::VK_GRAPHICS_VERSION_1_2[]
 ifdef::VK_EXT_shader_viewport_index_layer[]
 | `apiext:VK_EXT_shader_viewport_index_layer`  | <<features-shaderOutputViewportIndex, pname:shaderOutputViewportIndex>>, <<features-shaderOutputLayer, pname:shaderOutputLayer>>
 endif::VK_EXT_shader_viewport_index_layer[]
 endif::VK_GRAPHICS_VERSION_1_2[]
-ifdef::VK_COMPUTE_VERSION_1_4[]
+ifdef::VK_SHADER_VERSION_1_4[]
 ifdef::VK_KHR_push_descriptor[]
 | `apiext:VK_KHR_push_descriptor`       | <<features-pushDescriptor, pname:pushDescriptor>>
 endif::VK_KHR_push_descriptor[]
-endif::VK_COMPUTE_VERSION_1_4[]
+endif::VK_SHADER_VERSION_1_4[]
 |====
 
 [open,refpage='vkGetPhysicalDeviceFeatures',desc='Reports capabilities of a physical device',type='protos']
@@ -615,9 +615,9 @@ endif::VK_BASE_VERSION_1_3,VK_KHR_format_feature_flags2[]
     pname:shaderUniformBufferArrayDynamicIndexing specifies whether arrays
     of uniform buffers can: be indexed by integer expressions that are
     dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER or
@@ -630,9 +630,9 @@ endif::VK_COMPUTE_VERSION_1_1[]
     pname:shaderSampledImageArrayDynamicIndexing specifies whether arrays of
     samplers or sampled images can: be indexed by integer expressions that
     are dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_SAMPLER,
@@ -645,9 +645,9 @@ endif::VK_COMPUTE_VERSION_1_1[]
     pname:shaderStorageBufferArrayDynamicIndexing specifies whether arrays
     of storage buffers can: be indexed by integer expressions that are
     dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER or
@@ -660,9 +660,9 @@ endif::VK_COMPUTE_VERSION_1_1[]
     pname:shaderStorageImageArrayDynamicIndexing specifies whether arrays of
     storage images can: be indexed by integer expressions that are
     dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE must: be indexed only by constant
@@ -1046,7 +1046,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceVulkan14Features.adoc[]
 --
 endif::VK_BASE_VERSION_1_4[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_variable_pointers[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_variable_pointers[]
 [open,refpage='VkPhysicalDeviceVariablePointersFeatures',desc='Structure describing variable pointers features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceVariablePointersFeatures structure is defined as:
@@ -1054,9 +1054,9 @@ The sname:VkPhysicalDeviceVariablePointersFeatures structure is defined as:
 include::{generated}/api/structs/VkPhysicalDeviceVariablePointersFeatures.adoc[]
 
 ifndef::VKSC_VERSION_1_0[]
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
 include::{generated}/api/structs/VkPhysicalDeviceVariablePointerFeatures.adoc[]
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 endif::VKSC_VERSION_1_0[]
 
 ifdef::VK_KHR_variable_pointers[]
@@ -1072,8 +1072,8 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_variable_pointers-features[]
   * [[{anchor-prefix}features-variablePointersStorageBuffer]]
     pname:variablePointersStorageBuffer specifies whether the implementation
@@ -1100,7 +1100,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceVariablePointersFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_variable_pointers[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_variable_pointers[]
 
 ifdef::VK_GRAPHICS_VERSION_1_1,VK_KHR_multiview[]
 [open,refpage='VkPhysicalDeviceMultiviewFeatures',desc='Structure describing multiview features that can be supported by an implementation',type='structs']
@@ -1318,7 +1318,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceShaderAtomicFloat2Features
 --
 endif::VK_EXT_shader_atomic_float2[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_atomic_int64[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_shader_atomic_int64[]
 [open,refpage='VkPhysicalDeviceShaderAtomicInt64Features',desc='Structure describing features supported by VK_KHR_shader_atomic_int64',type='structs']
 --
 The slink:VkPhysicalDeviceShaderAtomicInt64Features structure is defined as:
@@ -1336,8 +1336,8 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_shader_atomic_int64-features[]
   * [[{anchor-prefix}features-shaderBufferInt64Atomics]]
     pname:shaderBufferInt64Atomics indicates whether shaders can: perform
@@ -1356,7 +1356,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderAtomicInt64Features.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_atomic_int64[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_shader_atomic_int64[]
 
 ifdef::VK_EXT_shader_image_atomic_int64[]
 [open,refpage='VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT',desc='Structure describing features supported by VK_EXT_shader_image_atomic_int64',type='structs']
@@ -1384,7 +1384,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceShaderImageAtomicInt64Feat
 --
 endif::VK_EXT_shader_image_atomic_int64[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_8bit_storage[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_8bit_storage[]
 [open,refpage='VkPhysicalDevice8BitStorageFeatures',desc='Structure describing features supported by VK_KHR_8bit_storage',type='structs']
 --
 The slink:VkPhysicalDevice8BitStorageFeatures structure is defined as:
@@ -1402,16 +1402,16 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_8bit_storage-features[]
   * [[{anchor-prefix}features-storageBuffer8BitAccess]]
     pname:storageBuffer8BitAccess indicates whether objects in the
     code:StorageBuffer,
 ifdef::VK_KHR_ray_tracing_pipeline[code:ShaderRecordBufferKHR,]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     or code:PhysicalStorageBuffer
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     storage class with the code:Block decoration can: have 8-bit integer
     members.
     If this feature is not enabled, 8-bit integer members must: not be used
@@ -1470,9 +1470,9 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDevice8BitStorageFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_8bit_storage[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_8bit_storage[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 [open,refpage='VkPhysicalDevice16BitStorageFeatures',desc='Structure describing features supported by VK_KHR_16bit_storage',type='structs']
 --
 The slink:VkPhysicalDevice16BitStorageFeatures structure is defined as:
@@ -1490,16 +1490,16 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_16bit_storage-features[]
   * [[{anchor-prefix}features-storageBuffer16BitAccess]]
     pname:storageBuffer16BitAccess specifies whether objects in the
     code:StorageBuffer,
 ifdef::VK_KHR_ray_tracing_pipeline[code:ShaderRecordBufferKHR,]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     or code:PhysicalStorageBuffer
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_buffer_device_address,VK_KHR_buffer_device_address[]
     storage class with the code:Block decoration can: have 16-bit integer
     and 16-bit floating-point members.
     If this feature is not enabled, 16-bit integer or 16-bit floating-point
@@ -1568,9 +1568,9 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDevice16BitStorageFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_16bit_storage[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_16bit_storage[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float16_int8[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_shader_float16_int8[]
 [open,refpage='VkPhysicalDeviceShaderFloat16Int8Features',desc='Structure describing features supported by VK_KHR_shader_float16_int8',type='structs']
 --
 The sname:VkPhysicalDeviceShaderFloat16Int8Features structure is defined as:
@@ -1590,8 +1590,8 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_shader_float16_int8-features[]
   * [[{anchor-prefix}features-shaderFloat16]] pname:shaderFloat16 indicates
     whether 16-bit floats (halfs) are supported in shader code.
@@ -1635,7 +1635,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderFloat16Int8Features.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_float16_int8[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_shader_float16_int8[]
 
 ifdef::VK_KHR_shader_clock[]
 [open,refpage='VkPhysicalDeviceShaderClockFeaturesKHR',desc='Structure describing features supported by VK_KHR_shader_clock',type='structs']
@@ -1661,7 +1661,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceShaderClockFeaturesKHR.ado
 --
 endif::VK_KHR_shader_clock[]
 
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 [open,refpage='VkPhysicalDeviceSamplerYcbcrConversionFeatures',desc='Structure describing {YCbCr} conversion features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceSamplerYcbcrConversionFeatures structure is
@@ -1680,8 +1680,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_sampler_ycbcr_conversion-features[]
   * [[{anchor-prefix}features-samplerYcbcrConversion]]
     pname:samplerYcbcrConversion specifies whether the implementation
@@ -1696,7 +1696,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceSamplerYcbcrConversionFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
 
 ifdef::VK_BASE_VERSION_1_1[]
 [open,refpage='VkPhysicalDeviceProtectedMemoryFeatures',desc='Structure describing protected memory features that can be supported by an implementation',type='structs']
@@ -1712,8 +1712,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_protected_memory-features[]
   * [[{anchor-prefix}features-protectedMemory]] pname:protectedMemory
     specifies whether <<memory-protected-memory, protected memory>> is
@@ -1806,8 +1806,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_shader_draw_parameters-features[]
   * [[{anchor-prefix}features-shaderDrawParameters]]
     pname:shaderDrawParameters specifies whether the implementation supports
@@ -1949,7 +1949,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceMemoryDecompressionFeature
 --
 endif::VK_NV_memory_decompression,VK_EXT_memory_decompression[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 [open,refpage='VkPhysicalDeviceDescriptorIndexingFeatures',desc='Structure describing descriptor indexing features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceDescriptorIndexingFeatures structure is defined
@@ -1968,16 +1968,16 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_EXT_descriptor_indexing-features[]
   * [[{anchor-prefix}features-shaderInputAttachmentArrayDynamicIndexing]]
     pname:shaderInputAttachmentArrayDynamicIndexing indicates whether arrays
     of input attachments can: be indexed by integer expressions that are
     dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT must: be indexed only by
@@ -1989,9 +1989,9 @@ endif::VK_COMPUTE_VERSION_1_1[]
     pname:shaderUniformTexelBufferArrayDynamicIndexing indicates whether
     arrays of uniform texel buffers can: be indexed by integer expressions
     that are dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER must: be indexed only by
@@ -2003,9 +2003,9 @@ endif::VK_COMPUTE_VERSION_1_1[]
     pname:shaderStorageTexelBufferArrayDynamicIndexing indicates whether
     arrays of storage texel buffers can: be indexed by integer expressions
     that are dynamically uniform within
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
     either the subgroup or
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
     the invocation group in shader code.
     If this feature is not enabled, resources with a descriptor type of
     ename:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER must: be indexed only by
@@ -2162,7 +2162,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceDescriptorIndexingFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 
 ifdef::VK_NV_copy_memory_indirect[]
 [open,refpage='VkPhysicalDeviceCopyMemoryIndirectFeaturesNV',desc='Structure describing indirect copy features supported by an implementation',type='structs']
@@ -2349,7 +2349,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceVulkanMemoryModelFeatures.
 --
 endif::VK_BASE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 [open,refpage='VkPhysicalDeviceInlineUniformBlockFeatures',desc='Structure describing inline uniform block features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceInlineUniformBlockFeatures structure is defined
@@ -2368,8 +2368,8 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_inline_uniform_block-features[]
   * [[{anchor-prefix}features-inlineUniformBlock]] pname:inlineUniformBlock
     indicates whether the implementation supports inline uniform block
@@ -2378,16 +2378,16 @@ ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
     ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK must: not be used.
   * [[{anchor-prefix}features-descriptorBindingInlineUniformBlockUpdateAfterBind]]
     pname:descriptorBindingInlineUniformBlockUpdateAfterBind
-ifndef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifndef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     is ename:VK_FALSE and reserved for future use.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
     indicates whether the implementation supports updating inline uniform
     block descriptors after a set is bound.
     If this feature is not enabled,
     ename:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT must: not be used with
     ename:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 // end::VK_EXT_inline_uniform_block-features[]
 
 :refpage: VkPhysicalDeviceInlineUniformBlockFeatures
@@ -2395,7 +2395,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceInlineUniformBlockFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_inline_uniform_block[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_inline_uniform_block[]
 
 ifdef::VK_NV_representative_fragment_test[]
 [open,refpage='VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV',desc='Structure describing the representative fragment test features that can be supported by an implementation',type='structs']
@@ -2743,7 +2743,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceInvocationMaskFeaturesHUAW
 --
 endif::VK_HUAWEI_invocation_mask[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
 [open,refpage='VkPhysicalDeviceScalarBlockLayoutFeatures',desc='Structure indicating support for scalar block layouts',type='structs']
 --
 The sname:VkPhysicalDeviceScalarBlockLayoutFeatures structure is defined as:
@@ -2761,8 +2761,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_EXT_scalar_block_layout-features[]
   * [[{anchor-prefix}features-scalarBlockLayout]] pname:scalarBlockLayout
     indicates that the implementation supports the layout of resource blocks
@@ -2775,9 +2775,9 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceScalarBlockLayoutFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_scalar_block_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_scalar_block_layout[]
 
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
 [open,refpage='VkPhysicalDeviceUniformBufferStandardLayoutFeatures',desc='Structure indicating support for std430-like packing in uniform buffers',type='structs']
 --
 The sname:VkPhysicalDeviceUniformBufferStandardLayoutFeatures structure is
@@ -2796,8 +2796,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_uniform_buffer_standard_layout-features[]
   * [[{anchor-prefix}features-uniformBufferStandardLayout]]
     pname:uniformBufferStandardLayout indicates that the implementation
@@ -2811,7 +2811,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceUniformBufferStandardLayoutFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_uniform_buffer_standard_layout[]
 
 ifdef::VK_EXT_depth_clip_enable[]
 [open,refpage='VkPhysicalDeviceDepthClipEnableFeaturesEXT',desc='Structure indicating support for explicit enable of depth clip',type='structs']
@@ -3387,8 +3387,8 @@ include::{generated}/validity/structs/VkPhysicalDeviceYcbcrImageArraysFeaturesEX
 --
 endif::VK_EXT_ycbcr_image_arrays[]
 
-ifdef::VK_COMPUTE_VERSION_1_1[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_subgroup_extended_types[]
+ifdef::VK_SHADER_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_2,VK_KHR_shader_subgroup_extended_types[]
 [open,refpage='VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures',desc='Structure describing the extended types subgroups support feature for an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures structure is
@@ -3407,8 +3407,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_2[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_2[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_2[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_2[:anchor-prefix:]
 // tag::VK_KHR_shader_subgroup_extended_types-features[]
   * [[{anchor-prefix}features-shaderSubgroupExtendedTypes]]
     pname:shaderSubgroupExtendedTypes is a boolean specifying whether
@@ -3424,8 +3424,8 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_2,VK_KHR_shader_subgroup_extended_types[]
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_2,VK_KHR_shader_subgroup_extended_types[]
+endif::VK_SHADER_VERSION_1_1[]
 
 ifdef::VK_BASE_VERSION_1_2,VK_EXT_host_query_reset[]
 [open,refpage='VkPhysicalDeviceHostQueryResetFeatures',desc='Structure describing whether queries can be reset from the host',type='structs']
@@ -3958,7 +3958,7 @@ include::{generated}/validity/structs/VkPhysicalDevicePipelineExecutableProperti
 --
 endif::VK_KHR_pipeline_executable_properties[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_shader_demote_to_helper_invocation[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_shader_demote_to_helper_invocation[]
 [open,refpage='VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures',desc='Structure describing the shader demote to helper invocations features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures structure
@@ -3977,8 +3977,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_shader_demote_to_helper_invocation-features[]
   * [[{anchor-prefix}features-shaderDemoteToHelperInvocation]]
     pname:shaderDemoteToHelperInvocation indicates whether the
@@ -3991,7 +3991,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_shader_demote_to_helper_invocation[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_shader_demote_to_helper_invocation[]
 
 ifdef::VK_EXT_texel_buffer_alignment[]
 [open,refpage='VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT',desc='Structure describing the texel buffer alignment features that can be supported by an implementation',type='structs']
@@ -4241,7 +4241,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceLineRasterizationFeatures.
 --
 endif::VK_GRAPHICS_VERSION_1_4,VK_KHR_line_rasterization,VK_EXT_line_rasterization[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 [open,refpage='VkPhysicalDeviceSubgroupSizeControlFeatures',desc='Structure describing the subgroup size control features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceSubgroupSizeControlFeatures structure is defined
@@ -4260,8 +4260,8 @@ This structure describes the following features:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_subgroup_size_control-features[]
   * [[{anchor-prefix}features-subgroupSizeControl]]
     pname:subgroupSizeControl indicates whether the implementation supports
@@ -4304,7 +4304,7 @@ endif::VKSC_VERSION_1_0[]
 
 include::{generated}/validity/structs/VkPhysicalDeviceSubgroupSizeControlFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_subgroup_size_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_subgroup_size_control[]
 
 ifdef::VK_AMD_device_coherent_memory[]
 [open,refpage='VkPhysicalDeviceCoherentMemoryFeaturesAMD',desc='Structure describing whether device coherent memory can be supported by an implementation',type='structs']
@@ -5391,7 +5391,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceGlobalPriorityQueryFeature
 --
 endif::VK_BASE_VERSION_1_4,VK_KHR_global_priority,VK_EXT_global_priority_query[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
 [open,refpage='VkPhysicalDevicePipelineCreationCacheControlFeatures',desc='Structure describing whether pipeline cache control can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDevicePipelineCreationCacheControlFeatures structure is
@@ -5410,8 +5410,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_pipeline_creation_cache_control-features[]
   * [[{anchor-prefix}features-pipelineCreationCacheControl]]
     pname:pipelineCreationCacheControl indicates that the implementation
@@ -5429,9 +5429,9 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDevicePipelineCreationCacheControlFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_pipeline_creation_cache_control[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_zero_initialize_workgroup_memory[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_zero_initialize_workgroup_memory[]
 [open,refpage='VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures',desc='Structure describing support for zero initialization of workgroup memory by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures structure is
@@ -5450,8 +5450,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_KHR_zero_initialize_workgroup_memory-features[]
   * [[{anchor-prefix}features-shaderZeroInitializeWorkgroupMemory]]
     pname:shaderZeroInitializeWorkgroupMemory specifies whether the
@@ -5464,7 +5464,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_zero_initialize_workgroup_memory[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_zero_initialize_workgroup_memory[]
 
 ifdef::VK_BASE_VERSION_1_3,VK_EXT_private_data[]
 [open,refpage='VkPhysicalDevicePrivateDataFeatures',desc='Structure specifying physical device support',type='structs']
@@ -5595,7 +5595,7 @@ ifndef::VK_EXT_robustness2+VK_KHR_robustness2[]
 `apiext:VK_KHR_robustness2` or `apiext:VK_EXT_robustness2` extension.
 endif::VK_EXT_robustness2+VK_KHR_robustness2[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_EXT_image_robustness[]
+ifdef::VK_SHADER_VERSION_1_3,VK_EXT_image_robustness[]
 [open,refpage='VkPhysicalDeviceImageRobustnessFeatures',desc='Structure describing the out-of-bounds behavior for an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceImageRobustnessFeatures structure is defined as:
@@ -5613,8 +5613,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_EXT_image_robustness-features[]
   * [[{anchor-prefix}features-robustImageAccess]] pname:robustImageAccess
     enables <<shaders-robust-image-access>> guarantees for shader image
@@ -5626,9 +5626,9 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceImageRobustnessFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_EXT_image_robustness[]
+endif::VK_SHADER_VERSION_1_3,VK_EXT_image_robustness[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_shader_terminate_invocation[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_shader_terminate_invocation[]
 [open,refpage='VkPhysicalDeviceShaderTerminateInvocationFeatures',desc='Structure describing support for the SPIR-V code:SPV_KHR_terminate_invocation extension',type='structs']
 --
 The sname:VkPhysicalDeviceShaderTerminateInvocationFeatures structure is
@@ -5647,8 +5647,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_KHR_shader_terminate_invocation-features[]
   * [[{anchor-prefix}features-shaderTerminateInvocation]]
     pname:shaderTerminateInvocation specifies whether the implementation
@@ -5661,7 +5661,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderTerminateInvocationFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_shader_terminate_invocation[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_shader_terminate_invocation[]
 
 ifdef::VK_EXT_custom_border_color[]
 [open,refpage='VkPhysicalDeviceCustomBorderColorFeaturesEXT',desc='Structure describing whether custom border colors can be supported by an implementation',type='structs']
@@ -5960,7 +5960,7 @@ This structure describes the following feature:
   ** ename:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER
 
   * Additionally, pname:mutableDescriptorType indicates that:
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   ** Non-uniform descriptor indexing must: be supported if all descriptor
      types in a slink:VkMutableDescriptorTypeListEXT for
      ename:VK_DESCRIPTOR_TYPE_MUTABLE_EXT have the corresponding non-uniform
@@ -5971,7 +5971,7 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
      the list of required descriptor types to the descriptor types which
      have the corresponding update-after-bind feature enabled in
      slink:VkPhysicalDeviceDescriptorIndexingFeatures.
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   ** Dynamically uniform descriptor indexing must: be supported if all
      descriptor types in a slink:VkMutableDescriptorTypeListEXT for
      ename:VK_DESCRIPTOR_TYPE_MUTABLE_EXT have the corresponding dynamic
@@ -6340,7 +6340,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceInheritedViewportScissorFe
 --
 endif::VK_NV_inherited_viewport_scissor[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
 [open,refpage='VkPhysicalDevicePipelineProtectedAccessFeatures',desc='Structure describing support for specifying protected access on individual pipelines',type='structs']
 --
 The sname:VkPhysicalDevicePipelineProtectedAccessFeatures structure is
@@ -6359,8 +6359,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_EXT_pipeline_protected_access-features[]
   * [[{anchor-prefix}features-pipelineProtectedAccess]]
     pname:pipelineProtectedAccess indicates whether the implementation
@@ -6372,7 +6372,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDevicePipelineProtectedAccessFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_protected_access[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_protected_access[]
 
 ifdef::VK_EXT_ycbcr_2plane_444_formats[]
 [open,refpage='VkPhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT',desc='Structure describing whether the implementation supports additional 2-plane 444 {YCbCr} formats',type='structs']
@@ -7095,7 +7095,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceShaderFmaFeaturesKHR.adoc[
 endif::VK_KHR_shader_fma[]
 
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
 [open,refpage='VkPhysicalDeviceShaderIntegerDotProductFeatures',desc='Structure describing integer dot product features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceShaderIntegerDotProductFeatures structure is
@@ -7114,8 +7114,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // tag::VK_KHR_shader_integer_dot_product-features[]
   * [[{anchor-prefix}features-shaderIntegerDotProduct]]
     pname:shaderIntegerDotProduct specifies whether shader modules can:
@@ -7128,7 +7128,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderIntegerDotProductFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
 
 ifdef::VK_BASE_VERSION_1_3,VK_KHR_maintenance4[]
 [open,refpage='VkPhysicalDeviceMaintenance4Features',desc='Structure describing whether the implementation supports maintenance4 functionality',type='structs']
@@ -7153,22 +7153,22 @@ ifndef::VK_BASE_VERSION_1_3[:anchor-prefix:]
 // tag::VK_KHR_maintenance4-features[]
   * [[{anchor-prefix}features-maintenance4]] pname:maintenance4 indicates
     that the implementation supports the following:
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
   ** The application may: destroy a slink:VkPipelineLayout object
      immediately after using it to create another object.
   ** code:LocalSizeId can: be used as an alternative to code:LocalSize to
      specify the local workgroup size with specialization constants.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
   ** Images created with identical creation parameters will always have the
      same alignment requirements.
   ** The size memory requirement of a buffer or image is never greater than
      that of another buffer or image created with a greater or equal size.
-ifdef::VK_COMPUTE_VERSION_1_1[]
+ifdef::VK_SHADER_VERSION_1_1[]
   ** Push constants do not have to be initialized before they are
      dynamically accessed.
   ** The interface matching rules allow a larger output vector to match with
      a smaller input vector, with additional values being discarded.
-endif::VK_COMPUTE_VERSION_1_1[]
+endif::VK_SHADER_VERSION_1_1[]
 // end::VK_KHR_maintenance4-features[]
 
 :refpage: VkPhysicalDeviceMaintenance4Features
@@ -7627,7 +7627,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT
 --
 endif::VK_EXT_rgba10x6_formats[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+ifdef::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 [open,refpage='VkPhysicalDevicePipelineRobustnessFeatures',desc='Structure describing whether an implementation supports robustness requests on a per-pipeline stage granularity',type='structs']
 --
 The sname:VkPhysicalDevicePipelineRobustnessFeatures structure is defined
@@ -7646,8 +7646,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_EXT_pipeline_robustness-features[]
   * [[{anchor-prefix}features-pipelineRobustness]] pname:pipelineRobustness
     indicates that robustness can: be requested on a per-pipeline-stage
@@ -7670,7 +7670,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDevicePipelineRobustnessFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_EXT_pipeline_robustness[]
+endif::VK_SHADER_VERSION_1_4,VK_EXT_pipeline_robustness[]
 
 ifdef::VK_EXT_image_view_min_lod[]
 [open,refpage='VkPhysicalDeviceImageViewMinLodFeaturesEXT',desc='Structure describing whether clamping the min LOD of an image view is supported by the implementation',type='structs']
@@ -8065,7 +8065,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceRayTracingPositionFetchFea
 endif::VK_KHR_ray_tracing_position_fetch[]
 
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_float_controls2[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_shader_float_controls2[]
 [open,refpage='VkPhysicalDeviceShaderFloatControls2Features',desc='Structure describing shader float controls 2 features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceShaderFloatControls2Features structure is defined
@@ -8084,8 +8084,8 @@ This structure describes the following feature:
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_KHR_shader_float_controls2-features[]
   * [[{anchor-prefix}features-shaderFloatControls2]]
     pname:shaderFloatControls2 specifies whether shader modules can: declare
@@ -8097,7 +8097,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderFloatControls2Features.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_float_controls2[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_shader_float_controls2[]
 
 
 ifdef::VK_AMD_shader_early_and_late_fragment_tests[]
@@ -9320,7 +9320,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceRenderPassStripedFeaturesA
 --
 endif::VK_ARM_render_pass_striped[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 [open,refpage='VkPhysicalDeviceShaderSubgroupRotateFeatures',desc='Structure describing whether subgroup rotation is enabled',type='structs']
 --
 The sname:VkPhysicalDeviceShaderSubgroupRotateFeatures structure is defined
@@ -9337,8 +9337,8 @@ endif::VK_KHR_shader_subgroup_rotate[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_KHR_shader_subgroup_rotate-features[]
   * [[{anchor-prefix}features-shaderSubgroupRotate]]
     pname:shaderSubgroupRotate specifies whether shader modules can: declare
@@ -9354,9 +9354,9 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderSubgroupRotateFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_shader_subgroup_rotate[]
 
-ifdef::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_expect_assume[]
+ifdef::VK_SHADER_VERSION_1_4,VK_KHR_shader_expect_assume[]
 [open,refpage='VkPhysicalDeviceShaderExpectAssumeFeatures',desc='Structure describing shader expect assume features that can be supported by an implementation',type='structs']
 --
 The sname:VkPhysicalDeviceShaderExpectAssumeFeatures structure is defined
@@ -9373,8 +9373,8 @@ endif::VK_KHR_shader_expect_assume[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_4[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_4[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_4[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_4[:anchor-prefix:]
 // tag::VK_KHR_shader_expect_assume-features[]
   * [[{anchor-prefix}features-shaderExpectAssume]] pname:shaderExpectAssume
     specifies whether shader modules can: declare the code:ExpectAssumeKHR
@@ -9386,7 +9386,7 @@ include::{chapters}/features.adoc[tag=features]
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderExpectAssumeFeatures.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_4,VK_KHR_shader_expect_assume[]
+endif::VK_SHADER_VERSION_1_4,VK_KHR_shader_expect_assume[]
 
 
 ifdef::VK_GRAPHICS_VERSION_1_4,VK_KHR_dynamic_rendering_local_read[]

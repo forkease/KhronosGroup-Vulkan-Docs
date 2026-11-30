@@ -17,7 +17,7 @@ buffer object on the device.
 The supported query types are:
 
 ifdef::VK_GRAPHICS_VERSION_1_0[  * <<queries-occlusion,Occlusion Queries>>]
-ifdef::VK_COMPUTE_VERSION_1_0[  * <<queries-pipestats,Pipeline Statistics Queries>>]
+ifdef::VK_SHADER_VERSION_1_0[  * <<queries-pipestats,Pipeline Statistics Queries>>]
   * <<queries-timestamps, Timestamp Queries>>
 ifdef::VK_KHR_video_queue[  * <<queries-result-status-only, Result Status Queries>>]
 ifdef::VK_KHR_video_encode_queue[  * <<queries-video-encode-feedback, Video Encode Feedback Queries>>]
@@ -122,16 +122,16 @@ include::{generated}/api/structs/VkQueryPoolCreateInfo.adoc[]
     queries managed by the pool.
   * pname:queryCount is the number of queries managed by the pool.
   * pname:pipelineStatistics
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
     is a bitmask of elink:VkQueryPipelineStatisticFlagBits specifying which
     counters will be returned in queries on the new pool, as described below
     in <<queries-pipestats>>.
     pname:pipelineStatistics is ignored if pname:queryType is not
     ename:VK_QUERY_TYPE_PIPELINE_STATISTICS.
-endif::VK_COMPUTE_VERSION_1_0[]
-ifndef::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
+ifndef::VK_SHADER_VERSION_1_0[]
     is unused and ignored.
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 
 .Valid Usage
@@ -159,7 +159,7 @@ ifdef::VK_EXT_mesh_shader[]
     ename:VK_QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT or
     ename:VK_QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT
 endif::VK_EXT_mesh_shader[]
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
   * [[VUID-VkQueryPoolCreateInfo-queryType-00792]]
     If pname:queryType is ename:VK_QUERY_TYPE_PIPELINE_STATISTICS,
     pname:pipelineStatistics must: be a valid combination of
@@ -167,7 +167,7 @@ ifdef::VK_COMPUTE_VERSION_1_0[]
   * [[VUID-VkQueryPoolCreateInfo-queryType-09534]]
     If pname:queryType is ename:VK_QUERY_TYPE_PIPELINE_STATISTICS,
     pname:pipelineStatistics must: not be zero
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 ifdef::VK_KHR_performance_query[]
   * [[VUID-VkQueryPoolCreateInfo-queryType-03222]]
     If pname:queryType is ename:VK_QUERY_TYPE_PERFORMANCE_QUERY_KHR, the
@@ -713,7 +713,7 @@ endif::VK_BASE_VERSION_1_2,VK_EXT_host_query_reset[]
 
 Once queries are reset and ready for use, query commands can: be issued to a
 command buffer.
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 Pipeline statistics queries count pipeline stage invocations,
 ifdef::VK_GRAPHICS_VERSION_1_0[occlusion queries count drawn samples,]
 ifdef::VK_QCOM_elapsed_timer_query[elapsed timer queries count elapsed time]
@@ -722,7 +722,7 @@ command and a flink:vkCmdEndQuery command within a specified command buffer,
 effectively scoping a set of dispatching
 ifdef::VK_GRAPHICS_VERSION_1_0[and/or drawing]
 commands.
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 Timestamp queries write timestamps to a query pool.
 ifdef::VK_KHR_performance_query[]
 Performance queries record performance counters to a query pool.
@@ -1212,12 +1212,12 @@ ifdef::VK_GRAPHICS_VERSION_1_0[]
   ** Occlusion queries write one unsigned integer value - the number of
      samples passed.
 endif::VK_GRAPHICS_VERSION_1_0[]
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
   ** Pipeline statistics queries write one unsigned integer value for each
      bit that is enabled in the pname:pipelineStatistics when the pool is
      created, and the statistics values are written in bit order starting
      from the least significant bit.
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
   ** Timestamp queries write one unsigned integer value.
 ifdef::VK_QCOM_elapsed_timer_query[]
   ** Elapsed timer queries write one integer value - the elapsed time
@@ -2052,7 +2052,7 @@ but still not be visible in a final image.
 endif::VK_GRAPHICS_VERSION_1_0[]
 
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 [[queries-pipestats]]
 == Pipeline Statistics Queries
 
@@ -2226,7 +2226,7 @@ include::{generated}/api/flags/VkQueryPipelineStatisticFlags.adoc[]
 tname:VkQueryPipelineStatisticFlags is a bitmask type for setting a mask of
 zero or more elink:VkQueryPipelineStatisticFlagBits.
 --
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 
 [[queries-timestamps]]

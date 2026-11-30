@@ -930,7 +930,7 @@ include::{generated}/validity/structs/VkPhysicalDeviceInfoPropertiesINTEL.adoc[]
 endif::VK_INTEL_device_info[]
 endif::VK_BASE_VERSION_1_1,VK_KHR_get_physical_device_properties2[]
 
-ifdef::VK_COMPUTE_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
+ifdef::VK_SHADER_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
 [open,refpage='VkPhysicalDeviceShaderIntegerDotProductProperties',desc='Structure containing information about integer dot product support for a physical device',type='structs']
 --
 The sname:VkPhysicalDeviceShaderIntegerDotProductProperties structure is
@@ -947,8 +947,8 @@ endif::VK_KHR_shader_integer_dot_product[]
     structure.
 
 // Must have preceding whitespace
-ifdef::VK_COMPUTE_VERSION_1_3[:anchor-prefix: extension-]
-ifndef::VK_COMPUTE_VERSION_1_3[:anchor-prefix:]
+ifdef::VK_SHADER_VERSION_1_3[:anchor-prefix: extension-]
+ifndef::VK_SHADER_VERSION_1_3[:anchor-prefix:]
 // NOTE: none of these properties currently have anchors, so the
 // {anchor-prefix} is not used in the property descriptions.
 // tag::VK_KHR_shader_integer_dot_product-properties[]
@@ -1119,7 +1119,7 @@ application-provided code.
 
 include::{generated}/validity/structs/VkPhysicalDeviceShaderIntegerDotProductProperties.adoc[]
 --
-endif::VK_COMPUTE_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
+endif::VK_SHADER_VERSION_1_3,VK_KHR_shader_integer_dot_product[]
 
 ifdef::VK_QCOM_image_processing[]
 [open,refpage='VkPhysicalDeviceImageProcessingPropertiesQCOM',desc='Structure containing image processing properties',type='structs']
@@ -2669,7 +2669,7 @@ ifdef::VK_EXT_shader_atomic_float2[]
     <<features-shaderImageFloat32AtomicMinMax,
     pname:shaderImageFloat32AtomicMinMax>> must: be enabled
 endif::VK_EXT_shader_atomic_float2[]
-ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+ifdef::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
   * [[VUID-VkDeviceCreateInfo-robustBufferAccess-10247]]
     If the <<features-robustBufferAccess, pname:robustBufferAccess>> feature
     is enabled, and <<limits-robustBufferAccessUpdateAfterBind,
@@ -2683,7 +2683,7 @@ ifdef::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
     <<features-descriptorBindingStorageTexelBufferUpdateAfterBind,
     pname:descriptorBindingStorageTexelBufferUpdateAfterBind>> must: not be
     enabled
-endif::VK_COMPUTE_VERSION_1_2,VK_EXT_descriptor_indexing[]
+endif::VK_SHADER_VERSION_1_2,VK_EXT_descriptor_indexing[]
 ifdef::VK_EXT_descriptor_buffer[]
 ifdef::VK_AMD_shader_fragment_mask[]
   * [[VUID-VkDeviceCreateInfo-None-08095]]

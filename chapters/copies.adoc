@@ -735,13 +735,13 @@ include::{chapters}/commonvalidity/copy_bufferimage_to_imagebuffer_common.adoc[]
 include::{chapters}/commonvalidity/copy_bufferimage_to_imagebuffer_not_both_image_common.adoc[]
   * [[VUID-VkCopyDeviceMemoryImageInfoKHR-image-13029]]
     If pname:image does not have either a depth/stencil format
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     or a <<formats-requiring-sampler-ycbcr-conversion,multi-planar format>>,
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     then for each element of pname:pRegions, pname:addressRange.address
     must: be a multiple of the <<formats-compatibility-classes,texel block
     size>>
-ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+ifdef::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
   * [[VUID-VkCopyDeviceMemoryImageInfoKHR-image-13030]]
     If pname:image has a
     <<formats-requiring-sampler-ycbcr-conversion,multi-planar format>>, then
@@ -749,7 +749,7 @@ ifdef::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
     a multiple of the element size of the compatible format for the format
     and the pname:aspectMask of the pname:imageSubresource as defined in
     <<formats-compatible-planes>>
-endif::VK_COMPUTE_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
+endif::VK_SHADER_VERSION_1_1,VK_KHR_sampler_ycbcr_conversion[]
   * [[VUID-VkCopyDeviceMemoryImageInfoKHR-image-13031]]
     If pname:image has a depth/stencil format, the
     pname:addressRange.address member of any element of pname:pRegions must:
