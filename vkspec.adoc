@@ -107,13 +107,13 @@ ifdef::VK_GRAPHICS_VERSION_1_0[]
 include::{chapters}/renderpass.adoc[]
 endif::VK_GRAPHICS_VERSION_1_0[]
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 include::{chapters}/shaders.adoc[]
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 include::{chapters}/pipelines.adoc[]
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 include::{chapters}/memory.adoc[]
 
@@ -121,7 +121,7 @@ include::{chapters}/resources.adoc[]
 
 include::{chapters}/images.adoc[]
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 include::{chapters}/samplers.adoc[]
 
 include::{chapters}/descriptors.adoc[]
@@ -139,7 +139,7 @@ endif::VK_EXT_descriptor_buffer[]
 include::{chapters}/interfaces.adoc[]
 
 include::{chapters}/textures.adoc[]
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 ifdef::VK_EXT_fragment_density_map[]
 include::{chapters}/fragmentdensitymapops.adoc[]
@@ -187,10 +187,10 @@ include::{chapters}/fragops.adoc[]
 include::{chapters}/framebuffer.adoc[]
 endif::VK_GRAPHICS_VERSION_1_0[]
 
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 // Compute
 include::{chapters}/dispatch.adoc[]
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 // Device Generated Commands
 ifdef::VK_NV_device_generated_commands,VK_EXT_device_generated_commands[]
@@ -285,9 +285,9 @@ include::{chapters}/debugging.adoc[]
 // Appendices
 :numbered!:
 ifdef::TEMP_ENABLE_APPENDICES[]
-ifdef::VK_COMPUTE_VERSION_1_0[]
+ifdef::VK_SHADER_VERSION_1_0[]
 include::{appendices}/spirvenv.adoc[]
-endif::VK_COMPUTE_VERSION_1_0[]
+endif::VK_SHADER_VERSION_1_0[]
 
 ifdef::VK_BASE_VERSION_1_2,VK_KHR_vulkan_memory_model[]
 include::{appendices}/memorymodel.adoc[]

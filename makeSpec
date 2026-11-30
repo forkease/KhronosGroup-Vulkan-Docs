@@ -181,10 +181,9 @@ if __name__ == '__main__':
     }
 
     versionPrefix = results.version.rstrip('0123456789.')
-    versionNum = results.version[len(versionPrefix):]
     versionName = versionNames.get(versionPrefix)
     if versionName:
-        versionTitle = f'[{versionName} {versionNum}]'
+        versionTitle = f'[{versionName}]'
         title = f'{versionTitle} {title}'.strip()
 
     # Finally, actually invoke make as needed for the targets
